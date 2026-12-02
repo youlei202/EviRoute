@@ -1,33 +1,38 @@
-# Adaptive Evidence Acquisition for Data Agents
+# EviRoute
 
-In a controlled payments reconciliation experiment, a two-step policy increased verified diagnosis from **22.27% to 48.44%** at the same per-case budget cap. It read a coarse reconciliation summary, then used the result to choose which ledger partition to inspect. The strongest fixed plan chose the best single partition across the entire holdout bank and could use every observation it bought. [Paired cases](results/primary_pairs.csv)
+## Budget-constrained diagnostic search with routing observations
 
-## The case
+A payment alert says that an invoice was overpaid. The duplicate payment could be in any of five ledger partitions, and inspecting all five costs more than the primary budget. A cheaper summary can change which partition is most promising. It cannot supply the payment ID needed to verify the diagnosis. **EviRoute studies when it pays to read such a routing observation before committing the remaining budget to a query.**
 
-A warehouse reports that some invoices were overpaid. Each case contains one duplicated payment in one of five ledger partitions. The agent succeeds by reporting the partition and exact payment ID supported by a retrieved duplicate record. Ordinary partial payments make a partition's net balance an imperfect clue. The opening alert and the available partitions are the same for both policy classes.
+In the controlled reconciliation experiment, the summary-guided policy verified **124 of 256** held-out cases (48.44%). The best fixed plan verified **57 of 256** (22.27%). Both spent three units on every case. The **26.17 percentage point gain** measures the value of letting the purchased observation change the search location in this setting. [Paired cases](results/primary_pairs.csv)
 
-| Evidence | Quote | Observation |
+## How one observation changes the search
+
+| Purchase | Price | What the agent learns |
 | --- | ---: | --- |
-| Read the stored summary | 1 | Net paid minus invoiced amount for each partition, recorded to the cent |
-| Inspect a ledger partition | 2 | Duplicate IDs found in that partition |
+| Read the stored reconciliation summary | 1 | Net paid minus invoiced amount for each partition, recorded to the cent |
+| Inspect one ledger partition | 2 | Payment IDs that appear more than once in that partition |
 
-Fixed plans commit their entire inspection set before observing the case. They can batch any affordable set. The adaptive policy buys the summary, ranks the partitions by net balance, then buys a batch of the highest-ranked partitions that fit the remaining budget. Both use the same verifier. In the primary paired comparison, both plans spend three units on the summary and one partition. The fixed plan commits its partition before reading the summary. The budget sweep enumerates every affordable fixed inspection set. A blind randomized mix of such sets is bounded by the best set's success rate at the hard budget cap.
+Every case starts with the same alert and contains one duplicated payment. Ordinary partial payments can offset the excess in a partition's net balance. The adaptive policy ranks partitions by net balance and inspects as many of the highest-ranked partitions as the remaining budget allows. A fixed plan can use all intake information and batch any affordable inspections, but commits the targets before seeing any purchased result. Both policies must retrieve the duplicate record and report the correct partition and payment ID.
 
-The 128 discovery cases and 256 holdout cases are generated with disjoint seed ranges from the synthetic DuckDB warehouse in DataTrace. The repository bundles the exact observations and computed reports. The evidence prices are experimental units. The original DataTrace warehouse sanity check has two causes that produce the same alert. A fixed read of the JOIN condition distinguishes both cause labels in that pair. The partition experiment studies direct retrieval of the duplicate record. [DataTrace warehouse](https://github.com/HKUSTDial/datatrace/blob/48a89e59b4aeef5a01d5ed68c1a1b4d4dc84a411/src/pilot/project_warehouse.py) · [Original alert pair](data/original_alert_pair.json)
+At the three-unit cap, the best fixed choice across the entire holdout set was Canada (CA). Consider cases `310000` and `310001`. The fixed plan inspected CA in both. The summary led the adaptive policy to the US in the first case and to CA in the second. Both adaptive inspections retrieved the duplicate. Across the holdout set, only the adaptive policy succeeded on 102 cases and only the fixed plan succeeded on 35. [Case-by-case choices](results/primary_pairs.csv)
 
-## Budget sweep
+## Where the gain changes
 
-These are exact success rates on the holdout bank. The class that allows adaptivity includes the fixed plans. The results file also reports the summary policy on its own, the fixed plan chosen using only discovery cases, and paired wins and losses.
-
-| Per-case cap | Best fixed | Best with adaptivity allowed | Gain |
+| Per-case cap | Best fixed plan | Summary-guided policy | Best gain when adaptivity is allowed |
 | ---: | ---: | ---: | ---: |
-| 3 | 22.27% | 48.44% | **26.17 pp** |
+| 2 | 22.27% | 0.00% | 0.00 pp |
+| 3 | 22.27% | 48.44% | 26.17 pp |
 | 4 | 44.14% | 48.44% | 4.30 pp |
-| 5 | 44.14% | 67.58% | **23.44 pp** |
+| 5 | 44.14% | 67.58% | 23.44 pp |
 | 7 | 64.06% | 81.64% | 17.58 pp |
-| 10 | 100.00% | 100.00% | 0.00 pp |
+| 10 | 100.00% | 91.02% | 0.00 pp |
 
-Giving both policies the coarse summary as starting information lets a plan pick the same partition at cap 3. A detailed summary that reports overpayment counts by partition leads to 256 correct verifications at that cap. At cap 10, a fixed scan can check all five partitions. These controls identify which parts of the evidence interface and cost schedule make branching valuable. [Complete sweep](results/budget_sweep.csv)
+The last column allows a policy to skip the summary and use the best fixed plan. At cap 2 the agent can afford one inspection, but cannot buy both the summary and an inspection. At cap 4 a fixed plan can inspect two partitions while the summary-guided policy can still afford only one. At cap 10 a fixed plan can inspect all five. The best fixed result at each cap comes from enumerating affordable partition choices on the holdout set. The CSV also gives the score of the fixed plan selected on discovery cases alone. [Complete budget sweep](results/budget_sweep.csv)
+
+Timing and information content matter separately. If both policies receive the coarse summary **at intake**, a plan can commit to the same target as the adaptive policy at cap 3. If the **purchased summary** reports overpayment counts by partition, it routes all 256 cases correctly at that cap. The ledger inspection still supplies the exact payment ID. [Control results](results/budget_sweep.csv)
+
+The benchmark contains 128 discovery cases and 256 held-out cases generated with disjoint seed ranges from a synthetic DuckDB warehouse. Prices are experimental units. The accompanying DataTrace sanity check illustrates a different situation. A single fixed query reads the JOIN condition and distinguishes the two original alert causes. [Original alert pair](data/original_alert_pair.json) · [DataTrace warehouse](https://github.com/HKUSTDial/datatrace/blob/48a89e59b4aeef5a01d5ed68c1a1b4d4dc84a411/src/pilot/project_warehouse.py)
 
 ## Reproduce the results
 
@@ -51,4 +56,4 @@ diff -r data "$evidence_output"
 python3 -m evidence_acquisition verify --data "$evidence_output"
 ```
 
-The English [research brief](RESEARCH_BRIEF.md) defines the follow-up experiment on metered data sources.
+The [research brief](RESEARCH_BRIEF.md) specifies how to test the same search problem on a metered ledger.
