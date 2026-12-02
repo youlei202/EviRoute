@@ -1,0 +1,18 @@
+[
+  {
+    "cause": "duplicate_pk",
+    "alert": "fct_invoices__paid_le_invoiced",
+    "duplicate_rows": 8,
+    "net_paid_minus_invoiced": 2600.0,
+    "join_condition": "i.invoice_id = p.invoice_id",
+    "fixed_sql_correct": 1
+  },
+  {
+    "cause": "incorrect_join_key",
+    "alert": "fct_invoices__paid_le_invoiced",
+    "duplicate_rows": 0,
+    "net_paid_minus_invoiced": -950.0,
+    "join_condition": "i.customer_id = p.invoice_id",
+    "fixed_sql_correct": 1
+  }
+]

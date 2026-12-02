@@ -1,0 +1,17 @@
+split,budget,cases,best_fixed_partitions,best_fixed_successes,discovery_selected_fixed_partitions,discovery_selected_fixed_successes,summary_then_verify_successes,best_allowing_adaptivity_successes,gain_percentage_points,adaptive_wins,fixed_wins,upfront_summary_successes,detailed_summary_successes
+discovery,2,128,DE,28,DE,28,0,28,0.000000,0,28,66,0
+holdout,2,256,CA,57,DE,43,0,57,0.000000,0,57,124,0
+discovery,3,128,DE,28,DE,28,66,66,29.687500,55,17,66,128
+holdout,3,256,CA,57,DE,43,124,124,26.171875,102,35,124,256
+discovery,4,128,DE+GB,55,DE+GB,55,66,66,8.593750,39,28,91,128
+holdout,4,256,CA+GB,113,DE+GB,99,124,124,4.296875,69,58,173,256
+discovery,5,128,DE+GB,55,DE+GB,55,91,91,28.125000,57,21,91,128
+holdout,5,256,CA+GB,113,DE+GB,99,173,173,23.437500,101,41,173,256
+discovery,6,128,DE+GB+US,81,DE+GB+US,81,91,91,7.812500,37,27,104,128
+holdout,6,256,CA+GB+US,164,DE+GB+US,150,173,173,3.515625,62,53,209,256
+discovery,7,128,DE+GB+US,81,DE+GB+US,81,104,104,17.968750,41,18,104,128
+holdout,7,256,CA+GB+US,164,DE+GB+US,150,209,209,17.578125,72,27,209,256
+discovery,9,128,DE+FR+GB+US,106,DE+FR+GB+US,106,117,117,8.593750,22,11,117,128
+holdout,9,256,CA+FR+GB+US,213,DE+FR+GB+US,199,233,233,7.812500,40,20,233,256
+discovery,10,128,CA+DE+FR+GB+US,128,CA+DE+FR+GB+US,128,117,128,0.000000,0,11,128,128
+holdout,10,256,CA+DE+FR+GB+US,256,CA+DE+FR+GB+US,256,233,256,0.000000,0,23,256,256
