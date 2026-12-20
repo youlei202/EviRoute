@@ -1,0 +1,6 @@
+# Python 3.12
+duckdb==1.4.3
+sqlglot==30.40.0
+PyYAML==6.0.4
+tokenizers==0.23.3
+Jinja2
