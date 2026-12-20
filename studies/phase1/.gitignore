@@ -1,0 +1,7 @@
+# Generated cases, receipts, scores and model snapshots stay local.
+*.csv
+*.json
+*.jsonl
+*.safetensors
+*.log
+models/
