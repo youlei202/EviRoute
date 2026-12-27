@@ -28,7 +28,7 @@
   \draw[black!75,line width=.45pt] (142,-9) -- (142,-84);
   \draw[black!65,line width=.4pt] (0,-68) -- (235,-68);
 \end{tikzpicture}
-\caption{Gemma on 924 Spider agreements. Compare stopping ($I$), masked review ($M$), and examples selected by the question ($Q$) or by candidate SQL ($C$). $B$ orders $C$'s values by $Q$'s ranking rule. Only net counts add across rows. The last row compares $C$ directly with $I$.}
+\caption{On 924 Spider agreements with Gemma, field substitution ($B-Q$) changes no scores. Reordering the same values ($C-B$) gains ten correct answers and loses five. The last row compares $C$ directly with stopping. Only net counts add across steps.}
 \Description{Review alone lost 41 answers and gained 8. Showing values lost 12 and gained 56. Changing fields lost and gained none. Reordering lost 5 and gained 10. Candidate-based review versus stopping lost 44 and gained 60.}
 \label{fig:paired}
 \end{figure}

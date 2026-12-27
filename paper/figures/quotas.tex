@@ -1,0 +1,28 @@
+% All four panels share limits, tick spacing and scaling. Horizontal
+% coordinates are 100 K/N. Vertical coordinates are 100 (L_K-U_K)/N.
+\begin{figure*}[t]
+\centering
+\definecolor{ink}{RGB}{26,70,95}
+\newcommand{\budgetplot}[4]{%
+\begin{tikzpicture}[x=4.98pt,y=13pt,font=\small,
+                    every node/.style={inner sep=0pt,outer sep=0pt}]
+  \node at (10,3.55) {#1};
+  \foreach \y in {-2,0,2}{
+    \draw[black!25,line width=.35pt] (0,\y)--(20,\y);
+    \node[anchor=east] at (-.6,\y) {$\y$};}
+  \draw[black!60,line width=.45pt] (0,0)--(20,0);
+  \draw[line width=.45pt] (0,2.85)--(0,-2.5)--(20,-2.5);
+  \foreach \x in {0,5,10,15,20}{
+    \draw[line width=.4pt] (\x,-2.5)--(\x,-2.7);
+    \node at (\x,-3.22) {$\x$};}
+  \draw[black!75,densely dashed,line width=.5pt] (#2,-2.5)--(#2,1.71);
+  \draw[ink,line width=.96pt,line join=round] plot coordinates {#4};
+  \node at ({max(3.2,#2)},2.24) {$K_\star{=}#3$};
+\end{tikzpicture}}
+\input{figures/quota-points}
+\raisebox{19pt}{\rotatebox{90}{\small Margin (pp)}}\hfill\birdQ\hfill\birdG\hfill\spiderQ\hfill\spiderG\par
+{\small Review quota as a share of agreements, $100K/N$ (\%)}\par
+\caption{The gain guarantee exceeds the maximum loss once the review quota reaches $K_\star$ (dashed line). The margin is $100(L_K-U_K)/N$ in percentage points on all $N$ agreements. Each curve includes every integer quota up to 20\% of the group.}
+\Description{All curves start at zero, fall below zero and cross it once. BIRD first reaches a positive margin at 83 reviews with Qwen and 73 with Gemma. Spider reaches it at 81 and 21 reviews, respectively.}
+\label{fig:quotas}
+\end{figure*}

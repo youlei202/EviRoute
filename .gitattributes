@@ -3,3 +3,6 @@ paper/data/*.jsonl.gz binary
 paper/results/*.csv text eol=lf
 paper/figures/*.tex text eol=lf
 studies/repair_e14/dimensions.json text eol=lf
+theory/results/*.csv text eol=lf
+policy_costs.csv text eol=lf
+paper/table_rows.tex text eol=lf

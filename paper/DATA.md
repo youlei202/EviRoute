@@ -21,7 +21,7 @@ with gzip.open("paper/data/spider_32B.jsonl.gz", "rt") as source:
 | `pool` | The distinct draft SQL statements in first-occurrence order, each represented by `[bag_id, width, row_count]`. |
 | `reference`, `reference_rows` | Reference bag ID and row count. A missing reference has a null ID. |
 | `recoverable` | Whether at least one original draft can match the reference after an order-preserving projection of its output columns. |
-| `verified_group`, `ordered_ref` | Group ID for equal reference SQL text within this file, and the original reference-order flag. |
+| `verified_group`, `ordered_ref` | Group ID for equal reference SQL on one database snapshot, shared across models, and the original reference-order flag. |
 | `replay_issue` | Previously observed execution or review discrepancy used for sensitivity checks. |
 | `main` | Review after the fixed initial repair procedure. |
 | `pair` | Review after two distinct queries execute and agree. Absent for ineligible requests. |
@@ -46,7 +46,7 @@ Each branch records the following fields.
 | `max_chars` | Longest example display in characters on the path. |
 | `same_action` | Whether a repeated C call returned the same action and SQL. Null for requests without a repeat. |
 | `fixed_qwen_hit` | Correctness of the Qwen reviewer on Gemma's fixed two-query history, when available. |
-| `example` | Filter categories and row counts for the two worked examples in Table 1. |
+| `example` | Filter categories and row counts for the two worked examples in Table 8. |
 
 The primary arms are defined in the [paper guide](README.md). `R` is the
 repeat of C used only to assess stability. `joint` shows all checks.

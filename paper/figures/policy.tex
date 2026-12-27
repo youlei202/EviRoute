@@ -1,0 +1,38 @@
+% BIRD, Qwen3-32B. Each panel restricts the 1,152 agreements separately.
+% Rows give old correctness, columns give Q correctness. Off-diagonal
+% counts have different roles when review is forced or left to a router.
+\begin{figure}[t]
+\centering
+\definecolor{ink}{RGB}{26,70,95}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,
+                    every node/.style={inner sep=0pt,outer sep=0pt}]
+  \foreach \x/\titletext/\oldplan/\ww/\wr/\rw/\rr in {
+      0/{(a) Both empty (97)}/{Best of $I,M$}/57/35/1/4,
+      123/{(b) Fields differ (95)}/{$C$}/32/1/2/60}{
+    \begin{scope}[shift={(\x,0)}]
+      \node at (56,0) {\titletext};
+      \draw[line width=.48pt] (0,-7) -- (112,-7);
+      \node[anchor=west] at (0,-15) {\oldplan};
+      \node at (59,-15) {$Q$ wrong};
+      \node at (96,-15) {$Q$ right};
+      \draw[black!65,line width=.35pt] (0,-22) -- (112,-22);
+      \node[anchor=west] at (0,-31) {Wrong};
+      \node[anchor=west] at (0,-46) {Right};
+      \fill[ink!13] (41,-53) rectangle (77,-39);
+      \ifnum\x=0
+        \fill[ink!13] (79,-38) rectangle (112,-24);
+      \fi
+      \node at (59,-31) {\ww};
+      \node at (96,-31) {\wr};
+      \node at (59,-46) {\rw};
+      \node at (96,-46) {\rr};
+      \draw[line width=.45pt] (0,-55) -- (112,-55);
+    \end{scope}
+  }
+  \node[ink] at (56,-65) {$L=35-1=34$};
+  \node[ink] at (179,-65) {$U=2$};
+\end{tikzpicture}
+\caption{Two changes to review policies on 1,152 BIRD agreements with Qwen. (a) After two empty answers, review with examples ($Q$) beats the better of stopping ($I$) and masked review ($M$) on 35 requests and loses on one. (b) Where the selected fields differ, a policy can choose the candidate plan ($C$) on both wins and avoid its loss. Shading marks the counts in each bound.}
+\Description{Each matrix crosses correctness under the original choice with correctness under question-based review. The gain guarantee counts both off-diagonal cells. The loss guarantee counts the cell where only the candidate plan is correct.}
+\label{fig:policy}
+\end{figure}

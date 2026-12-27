@@ -1,0 +1,134 @@
+% Data for check_tables.py. Each label identifies the table in the manuscript.
+
+% Table 1  \label{tab:screen}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Data & Model & Total & Pair & Both & Empty & Nonempty\\
+\midrule
+BIRD & Qwen & 2,048 & 1,597 & 1,356 & 97 & 1,055\\
+     & Gemma & 2,048 & 1,488 & 1,424 & 70 & 1,169\\
+Spider & Qwen & 2,147 & 1,678 & 1,625 & 125 & 1,281\\
+       & Gemma & 2,147 & 1,098 & 1,083 & 73 & 851\\
+\bottomrule
+\end{tabular*}
+
+% Table 2  \label{tab:margins}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrrrr@{}}
+\toprule
+ &&&\multicolumn{5}{c}{Review on empty agreements}&\multicolumn{3}{c}{Field restriction}&\multicolumn{3}{c}{Margin and sensitivity (pp)}\\
+\cmidrule(lr){4-8}\cmidrule(lr){9-11}\cmidrule(l){12-14}
+Data & Model & $N$ & $e$ & Best & $Q$ & Wins/losses & $L$ & $|D|$ & Wins/losses & $U$ & Margin & DB resampling & Equal refs.\\
+\midrule
+BIRD & Qwen & 1,152 & 97 & 5 & 39 & 35/1 & 34 & 95 & 2/1 & 2 & 2.78 & $[0.83,5.08]$ & 2.78\\
+     & Gemma & 1,239 & 70 & 11 & 32 & 22/1 & 21 & 100 & 0/0 & 0 & 1.69 & $[0.60,3.21]$ & 1.66\\
+Spider & Qwen & 1,406 & 125 & 50 & 85 & 38/3 & 35 & 19 & 0/1 & 0 & 2.49 & $[0.56,4.62]$ & 2.15\\
+       & Gemma & 924 & 73 & 30 & 54 & 27/3 & 24 & 14 & 0/0 & 0 & 2.60 & $[0.48,4.84]$ & 2.40\\
+\bottomrule
+\end{tabular*}
+
+% Table 3  \label{tab:quota}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Data & Model & $e$ & $s$ & $g_E$ & $g_O$ & $L_e$ & $K_\star$ & $K_\star/N$\\
+\midrule
+BIRD & Qwen  & 97 & 39 & 5 & 26 & 8 & 83 & 7.20\%\\
+     & Gemma & 70 & 32 & 11 & 22 & $-1$ & 73 & 5.89\%\\
+Spider & Qwen  & 125 & 56 & 21 & 15 & 20 & 81 & 5.76\%\\
+       & Gemma & 73 & 28 & 4 & 4 & 20 & 21 & 2.27\%\\
+\bottomrule
+\end{tabular*}
+
+% Table 4  \label{tab:cost}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Correct answers}&\multicolumn{5}{c}{Mean SQL statements}&\multicolumn{6}{c}{Mean model tokens}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-9}\cmidrule(l){10-15}
+Data & Model & $T(I)$ & $C$ & $T(I)$ & $M$ & $Q$ & $F$ & $C$ & $I$ & $T(I)$ & $M$ & $Q$ & $F$ & $C$\\
+\midrule
+BIRD & Qwen & 761 & 785 & 2.15 & 3.16 & 3.22 & 3.23 & 3.24 & 563 & 764 & 1,977 & 2,646 & 2,648 & 2,648\\
+     & Gemma & 936 & 951 & 2.10 & 3.31 & 3.31 & 3.29 & 3.29 & 590 & 757 & 2,778 & 3,360 & 3,353 & 3,358\\
+Spider & Qwen & 1,086 & 1,086 & 2.16 & 3.10 & 3.17 & 3.18 & 3.18 & 394 & 569 & 1,539 & 2,025 & 2,021 & 2,021\\
+       & Gemma & 760 & 748 & 2.15 & 3.41 & 3.38 & 3.39 & 3.39 & 422 & 628 & 2,470 & 2,865 & 2,857 & 2,855\\
+\bottomrule
+\end{tabular*}
+
+% Table 5  \label{tab:audit}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{Active}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Data & Histories & Requests & Groups & Histories & Requests & Groups\\
+\midrule
+BIRD & 2,391 & 1,574 & 1,570 & 114 & 93 & 92\\
+Spider & 2,330 & 1,583 & 967 & 126 & 97 & 65\\
+\midrule
+Total & 4,721 & 3,157 & 2,537 & 240 & 190 & 157\\
+\bottomrule
+\end{tabular*}
+
+% Table 6  \label{tab:shared}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+& & & &\multicolumn{2}{c}{Correct} & \multicolumn{2}{c}{$C-M$}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Data & Model & Wrong & Shared & $M$ & $C$ & Gain/loss & pp\\
+\midrule
+BIRD & Qwen & 423 & 396 & 30 & 84 & 64/10 & $+13.64$\\
+     & Gemma & 324 & 321 & 33 & 77 & 49/5 & $+13.71$\\
+Spider & Qwen & 376 & 342 & 35 & 83 & 54/6 & $+14.04$\\
+       & Gemma & 192 & 183 & 8 & 60 & 52/0 & $+28.42$\\
+\bottomrule
+\end{tabular*}
+
+% Table 7  \label{tab:continuations}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrrrrr@{}}
+\toprule
+&&&\multicolumn{6}{c}{Correct answers}&\multicolumn{4}{c}{Adjacent comparisons}&\multicolumn{1}{c}{Overall}&\\
+\cmidrule(lr){4-9}\cmidrule(lr){10-13}\cmidrule(lr){14-14}
+Data & Model & $N$ & $I$ & $M$ & $Q$ & $B$ & $C$ & $F$ & $M-I$ & $Q-M$ & $B-Q$ & $C-B$ & $C-I$ & $|H|$\\
+\midrule
+BIRD & Qwen & 1,152 & 722 & 731 & 785 & 786 & 785 & 784 & 31/22 & 76/22 & 1/0 & 27/28 & 85/22 & 34\\
+     & Gemma & 1,239 & 904 & 904 & 948 & 948 & 951 & 951 & 33/33 & 60/16 & 0/0 & 9/6 & 77/30 & 27\\
+Spider & Qwen & 1,406 & 1,030 & 1,054 & 1,088 & 1,087 & 1,086 & 1,087 & 36/12 & 61/27 & 2/3 & 23/24 & 83/27 & 7\\
+       & Gemma & 924 & 732 & 699 & 743 & 743 & 748 & 748 & 8/41 & 56/12 & 0/0 & 10/5 & 60/44 & 0\\
+\bottomrule
+\end{tabular*}
+
+% Table 8  \label{tab:rentals}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrlll@{}}
+\toprule
+&\multicolumn{3}{c}{Fields sampled}&\multicolumn{3}{c}{Filter and rows returned}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ID & $Q$ & $C$ & Shared & $Q$ & $B$ & $C$\\
+\midrule
+1436 & 40 & 39 & 37 & User, 8 & Age, 6 & User, 8\\
+1437 & 49 & 46 & 44 & Keep, 0 & User, 8 & Age, 6\\
+\bottomrule
+\end{tabular*}
+
+% Table 9  \label{tab:bound}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrcrrrrrr@{}}
+\toprule
+&&&\multicolumn{4}{c}{Correct answers}&\multicolumn{1}{c}{Planner comparison}&
+\multicolumn{2}{c}{Restriction}&\multicolumn{2}{c}{Substitution}&\multicolumn{2}{c}{Paired changes}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
+Data & Model & $N$ & $Q$ & $B$ & $C$ & $F$ & $C-Q$ (pp) & $|D|$ & $U$ & $|H|$ & Bound (pp) & $B-Q$ & $C-B$\\
+\midrule
+BIRD & Qwen & 2,048 & 1,311 & 1,311 & 1,317 & 1,317 & $+0.29\;[-0.91,1.64]$ & 139 & 3 & 37 & 1.81 & 3/3 & 54/48\\
+     & Gemma & 2,048 & 1,470 & 1,469 & 1,472 & 1,473 & $+0.10\;[-0.55,0.76]$ & 152 & 0 & 36 & 1.76 & 0/1 & 18/15\\
+Spider & Qwen & 2,147 & 1,622 & 1,620 & 1,627 & 1,631 & $+0.23\;[-1.14,1.34]$ & 27 & 0 & 10 & 0.47 & 1/3 & 37/30\\
+       & Gemma & 2,147 & 1,714 & 1,715 & 1,720 & 1,719 & $+0.28\;[-0.29,0.89]$ & 21 & 1 & 4 & 0.19 & 1/0 & 18/13\\
+\bottomrule
+\end{tabular*}
+
+% Table 10  \label{tab:selective}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Data & Model & vs.\ examples only & vs.\ all checks\\
+\midrule
+BIRD & Qwen & $+0.20\;[-0.49,0.93]$ & $+0.29\;[-0.86,1.44]$\\
+     & Gemma & $-0.05\;[-0.69,0.50]$ & $+0.29\;[-0.44,1.03]$\\
+Spider & Qwen & $-0.47\;[-1.21,0.25]$ & $-0.19\;[-1.12,0.65]$\\
+       & Gemma & $-0.05\;[-0.37,0.24]$ & $+0.28\;[-0.40,0.95]$\\
+\bottomrule
+\end{tabular*}

@@ -1,0 +1,5 @@
+panel,model,n,empty,z_empty,q_empty,won,lost,L,U,margin,U_with_B,U_any_label,Q_minus_Z_nonempty,Q_minus_Z_all,F,C,changed,active,groups
+bird,32B,1152,97,5,39,35,1,34,2,32,3,7,-26,8,784,785,95,68,68
+bird,Gemma31B,1239,70,11,32,22,1,21,0,21,0,1,-13,8,951,951,100,46,45
+spider,32B,1406,125,50,85,38,3,35,0,35,2,4,-34,1,1087,1086,19,85,60
+spider,Gemma31B,924,73,30,54,27,3,24,0,24,0,0,-21,3,748,748,14,41,29

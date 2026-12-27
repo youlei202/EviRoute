@@ -61,7 +61,7 @@
     \node[anchor=east] at (490,\y) {\counts};
   }
 \end{tikzpicture}
-\caption{All 2,048 BIRD and 2,147 Spider requests per model. Panel (a) compares question-based ($Q$) and candidate-based ($C$) examples to masked review ($M$). Panel (b) uses a narrower axis for the four planned comparisons of $C$ against $Q$. Lines show paired database bootstrap intervals. Counts give gains and losses in requests, and accuracy changes use percentage points.}
+\caption{Full workloads of 2,048 BIRD and 2,147 Spider requests per model. Panel (a) measures the value of showing examples during review. Panel (b) compares the two planners with safeguards in place. The axes use different scales. Lines show paired database bootstrap intervals. Counts give requests gained and lost.}
 \Description{On BIRD both planners gain about four points over masked review. On Spider both estimates are near zero for Qwen and positive for Gemma. With guards, all four differences between planners are positive and below 0.30 points, with intervals crossing zero.}
 \label{fig:workloads}
 \end{figure*}

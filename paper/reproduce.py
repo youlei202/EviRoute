@@ -1,26 +1,67 @@
 #!/usr/bin/env python3
-"""Regenerate the paper's tables and check the values drawn by its three TikZ plots."""
-import argparse
-import hashlib
-from pathlib import Path
-import re
-import tempfile
+"""Reproduce the SQL review policies, ten tables and five figures offline."""
 
-from evidence import HERE, GROUPS, score
+import argparse
+import csv
+import hashlib
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from evidence import GROUPS, HERE, score
 from tables import build
 
 
+def verify_policy_figure(costs):
+    """Figure 1 uses two overlapping subsets of the BIRD Qwen agreements."""
+    data = next(
+        r for r in costs if (r["panel"], r["model"], r["policy"]) == ("bird", "32B", "T(I)")
+    )
+    tex = (HERE / "figures/policy.tex").read_text()
+    panels = re.findall(r"\((\d+)\)\}/\{[^}]+\}/(\d+)/(\d+)/(\d+)/(\d+)", tex)
+    for prefix, cells in zip("ED", panels, strict=True):
+        counts = [int(data[f"{prefix}_{ij}"]) for ij in ("00", "01", "10", "11")]
+        assert list(map(int, cells)) == [sum(counts), *counts], prefix
+    win, loss = int(data["E_01"]), int(data["E_10"])
+    assert f"$L={win}-{loss}={win - loss}$" in tex
+    assert f"$U={data['D_10']}$" in tex
+
+
+def verify_policies(folder):
+    root = HERE.parent
+
+    def run(script, *args, **kwargs):
+        return subprocess.run(
+            [sys.executable, "-BS", script, *args], cwd=root, check=True, **kwargs
+        )
+
+    run("theory/check.py", "--out", folder.resolve() / "theory")
+    run("verify_scan.py")
+    verify_files(folder / "theory", root / "theory/results")
+    costs = run("summarize_policies.py", stdout=subprocess.PIPE).stdout.decode("utf-8")
+    assert costs.splitlines() == (root / "policy_costs.csv").read_text().splitlines()
+    (folder / "policy_costs.csv").write_text(costs, newline="\n")
+    verify_policy_figure(csv.DictReader(costs.splitlines()))
+    run("check_tables.py")
+
+
 def verify_figures(files):
-    """Match the plotted coordinates, signs and counts to the recomputed pairs."""
+    """Match the plotted coordinates, signs and counts in Figures 3 through 5."""
     figures = HERE / "figures"
-    bars = re.findall(r"\{([IMQBC])-([IMQBC])\}/(\d+)/(\d+)/\{([+-]?\d+)\}",
-                      (figures / "paired.tex").read_text())
+    bars = re.findall(
+        r"\{([IMQBC])-([IMQBC])\}/(\d+)/(\d+)/\{([+-]?\d+)\}", (figures / "paired.tex").read_text()
+    )
     assert len(bars) == 5
     for (a, b, losses, gains, net), row in zip(bars, files["figure1_paired"], strict=True):
         assert (a, b, int(losses), int(gains), int(net)) == tuple(
-            row[k] for k in ("arm", "base", "losses", "gains", "net")), row
-    marks = re.compile(r"/(-?\d*\.\d+)/(-?\d*\.\d+)/(-?\d*\.\d+)/"
-                       r"\{([+-]?\d+\.\d+)\}/\{(\d+)/(\d+)\}")
+            row[k] for k in ("arm", "base", "losses", "gains", "net")
+        ), row
+    marks = re.compile(
+        r"/(-?\d*\.\d+)/(-?\d*\.\d+)/(-?\d*\.\d+)/"
+        r"\{([+-]?\d+\.\d+)\}/\{(\d+)/(\d+)\}"
+    )
     for name, table, arms in (
         ("nonempty", "figure2_nonempty", (("C", "M"), ("C", "I"))),
         ("workloads", "figure3_workloads", (("Q", "M"), ("C", "M"), ("safe_C", "safe_Q"))),
@@ -62,12 +103,28 @@ def reproduce(folder):
     for name, rows in files.items():
         score.save(folder / (name + ".csv"), rows)
     verify_files(folder, HERE / "results")
-    print("Verified 7 tables, 25 plotted comparisons and supplementary CSVs.")
+    verify_policies(folder)
+    print("Verified 10 tables and 5 figures, including 25 paired comparisons in Figures 3–5.")
+    print("Agreement bounds in correct answers, first strict crossing in reviews")
+    with (folder / "theory/agreement.csv").open() as a, (folder / "theory/quotas.csv").open() as q:
+        for r, quota in zip(csv.DictReader(a), csv.DictReader(q), strict=True):
+            assert (r["panel"], r["model"]) == (quota["panel"], quota["model"])
+            print(
+                f"{r['panel']:6} {r['model']:9} N={r['n']:>4}   "
+                f"L={r['L']}   U={r['U']}   K*={quota['threshold']}"
+            )
+    with (folder / "theory/audit.csv").open() as f:
+        groups = list(csv.DictReader(f))
+    lookups = sum(int(r["required_groups"]) for r in groups)
+    total = sum(int(r["groups"]) for r in groups)
+    print(f"Reference lookups for the four margins: {lookups:,} of {total:,}")
     print("Full workload with safeguards. C minus Q, adjusted 98.75% intervals")
     for r in files["table5_samplers"]:
-        print(f"{r['panel']:6} {r['model']:9} {r['pp']:+5.2f} pp "
-              f"[{r['lower']:+5.2f}, {r['upper']:+5.2f}]   "
-              f"field substitution bound {r['bound_pp']:.2f} pp")
+        print(
+            f"{r['panel']:6} {r['model']:9} {r['pp']:+5.2f} pp "
+            f"[{r['lower']:+5.2f}, {r['upper']:+5.2f}]   "
+            f"field substitution bound {r['bound_pp']:.2f} pp"
+        )
 
 
 def main():

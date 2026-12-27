@@ -1,25 +1,44 @@
 # EviRoute
 
-## What Does a Data Agent Gain from Further Investigation?
+## When Should a Data Agent Investigate Further? Policy Improvements under a SQL Review Budget
 
-**Measuring the Value of Database Evidence in Text-to-SQL**
+Two SQL drafts can agree because both missed the same stored value. If only
+some requests can be reviewed, which answers should a data agent reopen?
+We study a policy that gives empty agreements priority and a second rule
+that limits when the drafts can change the fields sampled from the database.
 
-When two queries agree, should a data agent continue? If further review helps,
-did the agent retrieve different fields or present the same values in a better
-order? This study compares continuations of a fixed execution history on
-4,195 requests from 95 BIRD and Spider databases with Qwen3-32B and Gemma 4 31B IT.
-
-Run the following command from the repository root with Python 3.12. It
-reconstructs the seven paper tables and checks the 25 comparisons drawn in
-the three figures. It uses the standard library and local, SQL-free records.
+Run the complete offline reproduction from the repository root with Python
+3.12 and its standard library.
 
 ```bash
 python3 -B paper/reproduce.py
 ```
 
-[Paper guide and figure index](paper/README.md) · [Results](paper/results) ·
-[Intermediate control](studies/repair_e14/prepare.py) ·
-[Scoring and gain bound](studies/repair_e14/score.py)
+The command checks the input hashes, recomputes all ten tables and the
+values plotted in five figures, and verifies all 4,725 quota points. The
+records cover 4,195 requests across 95 BIRD and Spider databases. Of the
+8,390 request and model pairs, 4,721 have two successful drafts with equal
+output widths and identical bags of typed rows. The analysis replays these
+recorded decisions without model calls or new SQL executions.
+
+| Workload | Model | Agreements | Minimum gain L | Maximum loss U | First quota K∗ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| BIRD | Qwen3-32B | 1,152 | 34 | 2 | 83 |
+| BIRD | Gemma 4 31B IT | 1,239 | 21 | 0 | 73 |
+| Spider | Qwen3-32B | 1,406 | 35 | 0 | 81 |
+| Spider | Gemma 4 31B IT | 924 | 24 | 0 | 21 |
+
+Under the four-statement cap, **L** counts the minimum additional correct
+answers from showing examples on empty agreements over any policy that
+stops or reviews without seeing new observations. **U** counts the most
+correct answers a policy can lose when draft SQL can reorder fields but
+cannot change the set selected from the request and schema. With a batch
+limit, **K∗** is the first review quota where the minimum expected gain
+exceeds the maximum loss. This inequality holds at every larger quota.
+
+- [Policy rules and quota scan](theory/transfer.py) · [Algorithm guide](theory/README.md)
+- [Reproduction and paper index](paper/README.md) · [Input format](paper/DATA.md)
+- [Bounds and exact quotas](theory/results) · [SQL and token costs](policy_costs.csv)
 
 The remaining sections describe the earlier routing experiments.
 

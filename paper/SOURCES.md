@@ -16,6 +16,14 @@ one request in execution order.
 | Compute results | [Outcomes, bound and gain/loss accounting](../studies/repair_e14/score.py), [paired comparisons](../studies/repair_e13/analyze.py), [database resampling](../studies/repair_e11b_eval/evaluate.py) |
 | Check the comparison across reviewers | [Fixed histories](../studies/repair_e13/fixed_prefix.py), [scoring](../studies/repair_e13/fixed_analysis.py), [cross-model intervals](../studies/repair_e13/cross.py) |
 
+## Policy analysis on the saved records
+
+The [policy implementation](../theory/transfer.py) makes decisions on the
+recorded histories. [Cost accounting](../summarize_policies.py) charges
+only the action chosen for each request. The [quota checks](../verify_scan.py)
+reconstruct the counts from the inputs, and the [table checks](../check_tables.py)
+compare the reported values to the verified CSVs.
+
 ## Study order
 
 1. [E12](../studies/repair_e12/PLAN.md) generated the Qwen histories,
