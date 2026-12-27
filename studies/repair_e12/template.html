@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E12 · 数据库证据在哪些题上改变了判断</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163440;background:#f3f5f4;font:15px/1.65 system-ui,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1100px;margin:auto;padding:38px 26px 70px}
+header{margin-bottom:20px}h1,h2,p{margin:0}h1{text-wrap:balance;font-size:clamp(24px,4vw,36px);line-height:1.35;letter-spacing:-.03em;margin:9px 0 8px}h2{font-size:19px;letter-spacing:-.015em;margin-bottom:5px}
+p,small,footer{color:#536b74}small,footer{font-size:13px}.top{font:700 12px/1.5 monospace;letter-spacing:.13em;color:#077669}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:24px 0 19px}
+label{color:#506871;font-size:13px;font-weight:600;display:grid;gap:5px}select,button{font:inherit;color:#123342;background:#fff;border:1px solid #c9d6d7;border-radius:6px;padding:8px 10px;cursor:pointer}select{font-size:15px;min-width:130px}select:focus,button:focus{outline:2px solid #00867c}
+section{margin:14px 0;border:1px solid #dfe6e5;border-radius:12px;background:white;padding:22px 24px}section p,section small{font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;gap:8px}.cards div{border-left:3px solid #d4dfdf;padding-left:13px}.cards div:nth-child(3){border-color:#087a72}.cards div:nth-child(4){border-color:#c27744}.cards b{display:block;font:600 28px/1.5 system-ui}.cards span{font-size:13px;color:#516875}
+#chart{display:flex;flex-direction:column;gap:11px;margin:17px 0}.bar{display:grid;align-items:center;grid-template-columns:145px 1fr 115px;gap:12px}.bar>span:last-child{text-align:right;font-size:13px}.track{height:12px;background:#edf2f2;border-radius:3px;overflow:hidden}.track div{height:100%;background:#476b86}.bar:last-child .track div{background:#08796f}
+.scroll{overflow:auto}table{border-collapse:collapse;min-width:100%;font-size:14px;text-align:right;white-space:nowrap}td,th{padding:9px 11px;border-bottom:1px solid #ebeeee}td:first-child,th:first-child{text-align:left;padding-left:2px}th{font-size:13px;color:#506871;letter-spacing:.01em}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f4f9f8}.ok{color:#04796b}.bad{color:#a65525}.hint{border-radius:8px;background:#f4f8f7;padding:12px 15px;margin-top:12px}summary{cursor:pointer;font-size:16px;font-weight:650}summary+p{margin:12px 0}.flex{display:flex;justify-content:space-between;align-items:center;gap:10px}.chip{font-weight:600;color:#14514b;background:#e4f2ee;border-radius:6px;padding:5px 10px;font-size:13px}
+footer{padding:10px 4px}#status{font-size:13px}a{color:#096e68}
+@media(max-width:680px){main{padding:22px 12px}.cards{grid-template-columns:1fr 1fr;gap:15px}.bar{grid-template-columns:100px 1fr 96px;gap:6px}.cards b{font-size:24px}section{padding:17px 14px}.controls{gap:9px}.flex{flex-wrap:wrap}select{max-width:93vw}body{font-size:14px}}
+@media print{body{background:white}main{padding:0}section{break-inside:avoid}.controls{margin:8px 0}section{padding:12px}.scroll{overflow:visible}table{font-size:12px}select{appearance:none;padding:0;border:0}details{display:none}header{margin-bottom:8px}h1{font-size:25px}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><div class="top">EVIROUTE &nbsp; / &nbsp; E12 &nbsp; / &nbsp; 2026.12.27</div>
+<h1>数据库证据在哪些题上改变了判断？</h1>
+<p>4,195 道原题 · 95 个数据库 · 每条路径最多 4 次 SQL。所有比例按请求计，保留未交付和参考不可核验的题。</p></header>
+<div class="controls">
+<label>数据集<select id="panel"><option value="bird">BIRD 清洗集抽样</option><option value="spider">Spider 公开测试集</option></select></label>
+<label>模型<select id="model"><option value="32B">Qwen3-32B</option><option value="8B">Qwen3-8B</option></select></label>
+<label>评测任务<select id="task"><option value="main">原策略复核</option><option value="online">实测两条 SQL 同答</option></select></label>
+<label>样本<select id="subset"></select></label>
+</div>
+<div id="status" aria-live="polite"></div>
+<section>
+<div class="flex"><h2>这批题能否区分两种证据？</h2><span class="chip" id="stamp"></span></div>
+<p id="sizing"></p><div class="cards" id="cards"></div>
+<div id="chart"></div><p class="hint" id="signal"></p><p style="margin-top:10px" id="room"></p>
+</section>
+<section>
+<h2>同题配对变化</h2>
+<p>“救回”指基准未命中而对照方法命中。“改坏”指相反情形。净增与按库配对 95% 区间均以百分点计。</p>
+<div class="scroll"><table id="deltas"></table></div><p id="adjusted" class="hint"></p>
+</section>
+<section>
+<h2>正确、错误与成本</h2><p id="explain"></p>
+<div class="scroll"><table id="scores"></table></div>
+<p>每条路径独立计费。查询和探查失败也计费。复合 SQL 含多个检查，SQL 次数不能直接代表物理成本。</p>
+</section>
+<section id="databases"><details><summary>展开查看各库全量结果</summary><p>下表始终使用原策略全量样本，按库名排列。两种展示采用相同的回退保护。</p><div class="scroll"><table id="dbs"></table></div></details></section>
+<section><details><summary>口径与适用范围</summary>
+<p>基准匹配先看触发数至少 100 且跨 10 个库，再看字段样例组准确率在 10% 至 90% 之间，两种固定展示各自独赢至少全体 1% 且各跨 5 库。只在主任务全量使用预设门槛。按库配对重抽 4,000 次。独赢题和两组并集属于事后诊断。</p>
+<p>缺失题要求原始全部候选连保序删列都不能匹配非空参考。严格同错还要求至少两条不同原始 SQL 全部成功且同答。在线同答则在作答前付费执行首两条，确认结果和列数一致，保留原本答对的题。</p>
+<p>字段样例展示有限行的常见值。完整检查进一步展示值变体、连接遗漏和一对多重复。选择性展示使用冻结的触发条件。纯选择组件只在已有原始草案中选择，无法恢复缺失题。本次重放时 BIRD 的 5 题出现差异，排除后主比较的配对赢输数不变。所有结果使用同一 SQLite 快照的严格多重集匹配，未检验 SQL 在所有数据实例上的等价性。</p></details></section>
+<footer>数据源为 <a href="https://huggingface.co/datasets/birdsql/bird23-train-filtered">BIRD 官方清洗训练集</a> 与 <a href="https://yale-lily.github.io/spider">Spider 1.0</a>。公开语料可能已被基础模型使用。页面全部统计内嵌，无需联网。</footer>
+</main>
+<script>
+const data=__RECEIPTS__;
+const $=id=>document.getElementById(id);
+const labels={all:'全部请求',missing:'原池缺失',strict_wrong:'严格同错',alert:'触发调查',no_alert:'未触发',variant:'值表示冲突',loss:'连接丢行',fanout:'一对多重复',empty:'空参考',zero:'数字零参考',agree:'实测同答全部',pair_right:'同答且原本正确',pair_wrong:'同答且原本错误',pair_alert:'同答且触发调查',verified:'可核验',nonempty:'非空参考',pair_unknown:'同答且无法核验'};
+const names={incumbent:'旧版交付',masked:'隐藏新增证据',profile:'无保护样例',joint:'无保护完整',safe_profile:'字段样例',safe_joint:'完整检查',selective:'选择性展示',pair_first:'原始同答',pair_profile:'字段样例',pair_joint:'完整检查',pair_selective:'选择性展示'};
+function num(x,n=2){return x===''?'—':Number(x).toFixed(n)}
+function sign(x){return (+x>0?'+':'')+num(x)}
+function table(id,cols,rows){$(id).innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+function show(refresh){
+ const m=$('model').value,pan=$('panel').value;
+ $('task').options[1].disabled=m==='8B';
+ if(m==='8B')$('task').value='main';
+ const task=$('task').value, on=task==='online';
+ const active=x=>x.panel===pan&&x.model===m;
+ const filter=x=>active(x)&&x.task===task;
+ const set=data.summary.filter(filter);
+ if(refresh)$('subset').innerHTML=Array.from(new Set(set.map(x=>x.subset))).map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('');
+ const k=$('subset').value;
+ const scores=set.filter(x=>x.subset===k),delta=data.contrasts.filter(x=>filter(x)&&x.subset===k);
+ const f=data.fit.find(filter),raw=data.raw.find(active),n=+scores[0].n;
+ const key=on?['pair_profile','pair_joint','pair_selective']:['safe_profile','safe_joint','selective'];
+ const fixed=delta.find(x=>x.arm===key[1]&&x.base===key[0]);
+ const sr=delta.find(x=>x.arm===key[2]&&x.base===key[0]);
+ const s=scores.find(x=>x.arm===key[0]),joint=scores.find(x=>x.arm===key[1]);
+ $('status').textContent=on?'32B 专项 · 实际执行前两条不同 SQL，确认同答后才复核。'+raw.agree+' / '+raw.n+' 题符合条件。':'全量分母 '+raw.n+' 题 · 原池已有精确解 '+raw.pool+' 题 · 六种选择规则正误出现分歧 '+raw.split+' 题 · 可核验参考 '+raw.verified+' 题。';
+ $('stamp').textContent=on?'在线专项':k!=='all'?'分层诊断':+f.match?'满足预设区分条件':'未满足全部区分条件';
+ $('sizing').textContent=labels[k]+' · '+n+' 题。下列数字为逐题配对计数。';
+ const cells=[['两者都正确',+s.hit-fixed.loss],['两者都未命中',n-(+s.hit)-(+fixed.gain)],['只有完整检查正确',fixed.gain],['只有字段样例正确',fixed.loss]];
+ $('cards').innerHTML=cells.map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+ $('chart').innerHTML=key.map(a=>scores.find(x=>x.arm===a)).map(x=>'<div class="bar"><span>'+names[x.arm]+'</span><div class="track"><div style="width:'+x.accuracy+'%"></div></div><span>'+x.hit+' · '+num(x.accuracy,1)+'%</span></div>').join('');
+ $('signal').textContent='选择性展示相对字段样例救回 '+sr.gain+' 题，改坏 '+sr.loss+' 题。两种固定展示的正确答案并集为 '+(+s.hit+(+fixed.gain))+' 题，只有事后知道正误才能保证达到。';
+ $('room').textContent='固定这两份输出，若只在已经触发的题上改选，最多比样例高 '+num(100*sr.gain/n)+' 个百分点。若所有题都能事后择优，相对两种固定展示中得分更高者，最多能高 '+num(100*Math.min(+fixed.gain,+fixed.loss)/n)+' 个百分点。';
+ table('deltas',['方法与基准','救回','改坏','净增','95% 区间'],delta.map(x=>[names[x.arm]+' − '+names[x.base],x.gain,x.loss,sign(x.pp),x.lo===''?'库数不足':'['+num(x.lo)+', '+num(x.hi)+']']));
+ const a=data.retained.find(x=>filter(x)&&x.check==='no_shared'),e=data.effects.find(x=>active(x)&&x.check==='no_shared'&&x.arm===key[2]&&x.base===key[0]);
+ $('adjusted').textContent=(on?'在线同答全体':'主任务全量')+'有 '+f.trigger+' 题触发，涉及 '+f.trigger_dbs+' 个库。排除与旧实验共享表数据的库后，该任务还剩 '+a.n+' 题，选择性展示相对样例净增 '+sign(e.pp)+' 个百分点。';
+ $('explain').textContent=on?'同答专项没有首轮静态修复和保护。两条候选来自同一轮生成。':'字段样例、完整检查和选择性展示采用同样保护。六种选择组件只使用原始候选。';
+ const order=on?['pair_first',...key]:['incumbent','masked','profile','joint',...key,'FEQ','SQLPrompt','ExpeSQL','Freq','Vote','Refine'];
+ table('scores',['方法','答对','错答','未交付','未核验','正确率','平均 SQL','平均 token'],order.map(a=>scores.find(x=>x.arm===a)).map(x=>[names[x.arm]||x.arm,x.hit,x.wrong,x.no_output,x.unknown,num(x.accuracy)+'%',num(x.mean_sql),num(x.mean_tokens,0)]));
+ $('databases').hidden=on;
+ table('dbs',['数据库','题数','触发','样例正确','完整正确','选择性正确','仅完整正确','仅样例正确'],data.db.filter(active).map(x=>[x.db,x.n,x.alerts,x.safe_profile,x.safe_joint,x.selective,x.joint_only,x.sample_only]));
+}
+['model','task','panel','subset'].forEach(x=>$(x).onchange=()=>show(x!=='subset'));show(true);
+</script>
+</html>

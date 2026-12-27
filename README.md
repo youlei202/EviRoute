@@ -1,5 +1,28 @@
 # EviRoute
 
+## What Does a Data Agent Gain from Further Investigation?
+
+**Measuring the Value of Database Evidence in Text-to-SQL**
+
+When two queries agree, should a data agent continue? If further review helps,
+did the agent retrieve different fields or present the same values in a better
+order? This study compares continuations of a fixed execution history on
+4,195 requests from 95 BIRD and Spider databases with Qwen3-32B and Gemma 4 31B IT.
+
+Run the following command from the repository root with Python 3.12. It
+reconstructs the seven paper tables and checks the 25 comparisons drawn in
+the three figures. It uses the standard library and local, SQL-free records.
+
+```bash
+python3 -B paper/reproduce.py
+```
+
+[Paper guide and figure index](paper/README.md) · [Results](paper/results) ·
+[Intermediate control](studies/repair_e14/prepare.py) ·
+[Scoring and gain bound](studies/repair_e14/score.py)
+
+The remaining sections describe the earlier routing experiments.
+
 ## Budget-constrained diagnostic search with routing observations
 
 A payment alert says that an invoice was overpaid. The duplicate payment could be in any of five ledger partitions, and inspecting all five costs more than the primary budget. A cheaper summary can change which partition is most promising. It cannot supply the payment ID needed to verify the diagnosis. **EviRoute studies when it pays to read such a routing observation before committing the remaining budget to a query.**

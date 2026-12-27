@@ -1,0 +1,5 @@
+panel,model,n,I,M,Q,B,C,M_vs_I_gains,M_vs_I_losses,Q_vs_M_gains,Q_vs_M_losses,B_vs_Q_gains,B_vs_Q_losses,C_vs_B_gains,C_vs_B_losses,C_vs_I_gains,C_vs_I_losses,changed,D
+bird,32B,1152,722,731,785,786,785,31,22,76,22,1,0,27,28,85,22,95,34
+bird,Gemma31B,1239,904,904,948,948,951,33,33,60,16,0,0,9,6,77,30,100,27
+spider,32B,1406,1030,1054,1088,1087,1086,36,12,61,27,2,3,23,24,83,27,19,7
+spider,Gemma31B,924,732,699,743,743,748,8,41,56,12,0,0,10,5,60,44,14,0

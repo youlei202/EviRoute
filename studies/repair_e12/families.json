@@ -1,0 +1,87 @@
+{
+  "counts": {
+    "ambiqt": 20,
+    "bird": 55,
+    "kaggle": 8,
+    "mini": 11,
+    "spider": 40
+  },
+  "pairs": [
+    {
+      "common": 8,
+      "first": [
+        "ambiqt",
+        "pets_1"
+      ],
+      "jaccard": 0.34783,
+      "matching_nonempty_prefix": [
+        "student"
+      ],
+      "same_schema": [
+        "student"
+      ],
+      "second": [
+        "spider",
+        "address_1"
+      ]
+    },
+    {
+      "common": 24,
+      "first": [
+        "ambiqt",
+        "world_1"
+      ],
+      "jaccard": 1.0,
+      "matching_nonempty_prefix": [
+        "city",
+        "countrylanguage"
+      ],
+      "same_schema": [
+        "city",
+        "country",
+        "countrylanguage"
+      ],
+      "second": [
+        "bird",
+        "world"
+      ]
+    },
+    {
+      "common": 36,
+      "first": [
+        "bird",
+        "law_episode"
+      ],
+      "jaccard": 0.76596,
+      "matching_nonempty_prefix": [],
+      "same_schema": [
+        "keyword",
+        "vote"
+      ],
+      "second": [
+        "bird",
+        "simpson_episodes"
+      ]
+    },
+    {
+      "common": 10,
+      "first": [
+        "bird",
+        "music_tracker"
+      ],
+      "jaccard": 1.0,
+      "matching_nonempty_prefix": [
+        "tags",
+        "torrents"
+      ],
+      "same_schema": [
+        "tags",
+        "torrents"
+      ],
+      "second": [
+        "kaggle",
+        "WhatCDHipHop"
+      ]
+    }
+  ]
+}

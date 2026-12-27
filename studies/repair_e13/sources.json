@@ -1,0 +1,21 @@
+{
+  "nested": {
+    "sha256": "902fed2d1e75d42dd8c9896e006489acdc8518b2c73b21ba3ae1e42d57ea9aaa",
+    "size": 9347158408
+  },
+  "spider.zip": {
+    "sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+    "size": 205800266,
+    "url": "https://huggingface.co/datasets/HAL-9001/spider-databases/resolve/4a01bbac6520cd35b216db9e1724e5e1ada60aa4/spider_data.zip"
+  },
+  "train.jsonl": {
+    "sha256": "2ee64aa593e1adc59be7d5b9ce2395372a8ee27fdd94a3fb4d2fe09f3cd34bc8",
+    "size": 2654294,
+    "url": "https://huggingface.co/datasets/birdsql/bird23-train-filtered/resolve/4068469807b255fcfc0816bdd520946fe460d256/data/train-00000-of-00001.jsonl"
+  },
+  "train.zip": {
+    "sha256": "66e9e3115b59559554013aa3b124156249f30437a6b4e4f96de3d2dfb5ae8cbc",
+    "size": 8919543554,
+    "url": "https://bird-bench.oss-cn-beijing.aliyuncs.com/train.zip"
+  }
+}

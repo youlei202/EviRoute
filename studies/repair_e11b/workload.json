@@ -1,0 +1,20 @@
+{
+  "context": 365,
+  "dbs": {
+    "california_schools": 49,
+    "card_games": 69,
+    "codebase_community": 31,
+    "debit_card_specializing": 14,
+    "european_football_2": 31,
+    "financial": 46,
+    "formula_1": 55,
+    "student_club": 37,
+    "superhero": 50,
+    "thrombosis_prediction": 86,
+    "toxicology": 32
+  },
+  "n": 500,
+  "prompts": "cfb42f0b196a3c2523b5a35360dbe901abf093635a2e0d16e175870b822ab5d2",
+  "public": "acae04f4a2fe24f899eeeba93cfc423ae52c4cf994e60707a94da323c130dc18",
+  "refsql": "73d58b78d84fcf24f36f1cf1a1b87f8e94083bd481b7bce9c4798564c495e5a3"
+}

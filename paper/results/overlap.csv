@@ -1,0 +1,5 @@
+panel,model,n,Q_gain,Q_loss,Q_net,C_gain,C_loss,C_net,common_gain,common_loss,only_Q_gain,only_C_gain,also_Q_pct
+bird,32B,2048,136,59,77,142,58,84,107,36,29,35,75.352113
+bird,Gemma31B,2048,109,25,84,110,26,84,100,17,9,10,90.909091
+spider,32B,2147,73,74,-1,76,72,4,64,48,9,12,84.210526
+spider,Gemma31B,2147,74,38,36,78,37,41,69,27,5,9,88.461538

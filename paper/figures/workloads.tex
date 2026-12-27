@@ -1,0 +1,67 @@
+% Source: contrasts.csv, all requests. Q-M and C-M use no guards and
+% 95% limits. The primary comparison uses guards and 98.75% limits.
+\begin{figure*}[t]
+\centering
+\definecolor{ink}{RGB}{26,70,95}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,
+                    every node/.style={inner sep=0pt,outer sep=0pt}]
+  \node[anchor=west] at (0,-15) {Data};
+  \node[anchor=west] at (31,-15) {Model};
+  \node at (207,0) {(a) Showing examples vs.\ masked review, no guards (95\%)};
+  \node at (424,0) {(b) Changing planners, guards on (98.75\%)};
+  \draw[black!60,line width=.4pt] (69,-7) -- (346,-7);
+  \draw[black!60,line width=.4pt] (357,-7) -- (490,-7);
+  \draw[line width=.45pt] (0,-23) -- (490,-23);
+  \foreach \y/\data/\model in {-34/BIRD/Qwen,-48/BIRD/Gemma,
+                                    -65/Spider/Qwen,-79/Spider/Gemma}{
+    \node[anchor=west] at (0,\y) {\data};
+    \node[anchor=west] at (31,\y) {\model};
+  }
+  \draw[black!45,line width=.4pt] (0,-56.5) -- (490,-56.5);
+  \foreach \x/\pairlabel in {69/{Q-M},213/{C-M},357/{C-Q}}{
+    \node at (\x+35,-15) {$\pairlabel$};
+    \node[anchor=east] at (\x+96,-15) {$\Delta$ (pp)};
+    \node[anchor=east] at (\x+133,-15) {Gain/loss};
+    \draw[line width=.45pt] (\x,-90) -- ++(70,0);
+  }
+  \foreach \x in {69,213}{
+    \draw[black!65,line width=.45pt] (\x+14,-25) -- (\x+14,-90);
+    \foreach \t in {-2,0,2,4,6,8}{
+      \draw[line width=.45pt] ({\x+14+7*\t},-90) -- ++(0,-2.5);
+      \node at ({\x+14+7*\t},-99) {$\t$};
+    }
+  }
+  \draw[black!65,line width=.45pt] (392,-25) -- (392,-90);
+  \foreach \t in {-2,-1,0,1,2}{
+    \draw[line width=.45pt] ({392+17.5*\t},-90) -- ++(0,-2.5);
+    \node at ({392+17.5*\t},-99) {$\t$};
+  }
+  \foreach \x/\y/\lo/\est/\hi/\deltaPP/\counts in {
+      83/-34/1.3684/3.7598/6.3587/{+3.76}/{136/59},
+      83/-48/2.02325/4.1016/6.5869/{+4.10}/{109/25},
+      83/-65/-1.5386/-.0466/1.7420/{-0.05}/{73/74},
+      83/-79/.2973/1.6768/3.1743/{+1.68}/{74/38},
+      227/-34/1.6967/4.1016/6.6225/{+4.10}/{142/58},
+      227/-48/1.8919/4.1016/6.7172/{+4.10}/{110/26},
+      227/-65/-1.6551/.1863/2.0180/{+0.19}/{76/72},
+      227/-79/.4013/1.9096/3.4797/{+1.91}/{78/37}}{
+    \draw[ink,line width=.85pt] ({\x+7*\lo},\y) -- ({\x+7*\hi},\y);
+    \fill[ink] ({\x+7*\est},\y) circle[radius=2.2pt];
+    \node[anchor=east] at (\x+82,\y) {$\deltaPP$};
+    \node[anchor=east] at (\x+119,\y) {\counts};
+  }
+  \foreach \y/\lo/\est/\hi/\deltaPP/\counts in {
+      -34/-.9139/.2930/1.6385/{+0.29}/{55/49},
+      -48/-.5533/.0977/.7605/{+0.10}/{18/16},
+      -65/-1.1429/.2329/1.3384/{+0.23}/{37/32},
+      -79/-.2892/.2795/.8919/{+0.28}/{19/13}}{
+    \draw[line width=.7pt] ({392+17.5*\lo},\y) -- ({392+17.5*\hi},\y);
+    \draw[fill=white,line width=.8pt] ({390+17.5*\est},\y-2) rectangle ++(4,4);
+    \node[anchor=east] at (453,\y) {$\deltaPP$};
+    \node[anchor=east] at (490,\y) {\counts};
+  }
+\end{tikzpicture}
+\caption{All 2,048 BIRD and 2,147 Spider requests per model. Panel (a) compares question-based ($Q$) and candidate-based ($C$) examples to masked review ($M$). Panel (b) uses a narrower axis for the four planned comparisons of $C$ against $Q$. Lines show paired database bootstrap intervals. Counts give gains and losses in requests, and accuracy changes use percentage points.}
+\Description{On BIRD both planners gain about four points over masked review. On Spider both estimates are near zero for Qwen and positive for Gemma. With guards, all four differences between planners are positive and below 0.30 points, with intervals crossing zero.}
+\label{fig:workloads}
+\end{figure*}

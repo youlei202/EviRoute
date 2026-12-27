@@ -1,0 +1,13 @@
+panel,model,subset,arm,base,n,original,a_recovered,a_harmed,b_recovered,b_harmed,extra_recovered,extra_harmed,net
+bird,32B,agree,C,M,1152,722,85,22,31,22,54,0,54
+bird,32B,empty,C,M,97,0,39,0,5,0,34,0,34
+bird,32B,nonempty,C,M,1055,722,46,22,26,22,20,0,20
+bird,Gemma31B,agree,C,M,1239,904,77,30,33,33,44,-3,47
+bird,Gemma31B,empty,C,M,70,0,33,0,11,0,22,0,22
+bird,Gemma31B,nonempty,C,M,1169,904,44,30,22,33,22,-3,25
+spider,32B,agree,C,M,1406,1030,83,27,36,12,47,15,32
+spider,32B,empty,C,M,125,29,60,3,21,1,39,2,37
+spider,32B,nonempty,C,M,1281,1001,23,24,15,11,8,13,-5
+spider,Gemma31B,agree,C,M,924,732,60,44,8,41,52,3,49
+spider,Gemma31B,empty,C,M,73,26,34,2,4,0,30,2,28
+spider,Gemma31B,nonempty,C,M,851,706,26,42,4,41,22,1,21

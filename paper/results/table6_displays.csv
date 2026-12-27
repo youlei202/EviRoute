@@ -1,0 +1,9 @@
+panel,model,arm,base,n,before,after,gains,losses,net,pp,confidence,lower,upper
+bird,32B,selective,safe_C,2048,1317,1321,23,19,4,0.195312,98.75,-0.485703,0.928849
+bird,32B,selective,joint,2048,1315,1321,45,39,6,0.292969,98.75,-0.858816,1.444957
+bird,Gemma31B,selective,safe_C,2048,1472,1471,13,14,-1,-0.048828,98.75,-0.685336,0.503666
+bird,Gemma31B,selective,joint,2048,1465,1471,19,13,6,0.292969,98.75,-0.437182,1.027028
+spider,32B,selective,safe_C,2147,1627,1617,9,19,-10,-0.465766,98.75,-1.208348,0.248679
+spider,32B,selective,joint,2147,1621,1617,23,27,-4,-0.186306,98.75,-1.123047,0.652575
+spider,Gemma31B,selective,safe_C,2147,1720,1719,8,9,-1,-0.046577,98.75,-0.368619,0.244979
+spider,Gemma31B,selective,joint,2147,1713,1719,14,8,6,0.27946,98.75,-0.404466,0.947199

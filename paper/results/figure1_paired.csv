@@ -1,0 +1,6 @@
+panel,model,arm,base,n,before,after,gains,losses,net,pp,confidence,lower,upper
+spider,Gemma31B,M,I,924,732,699,8,41,-33,-3.571429,95,-5.289679,-1.920523
+spider,Gemma31B,Q,M,924,699,743,56,12,44,4.761905,95,1.538419,8.189347
+spider,Gemma31B,B,Q,924,743,743,0,0,0,0.0,95,0.0,0.0
+spider,Gemma31B,C,B,924,743,748,10,5,5,0.541126,95,-0.338629,1.374216
+spider,Gemma31B,C,I,924,732,748,60,44,16,1.731602,95,-1.62774,5.091506

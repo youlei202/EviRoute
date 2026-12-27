@@ -1,0 +1,481 @@
+{
+  "bird": {
+    "address": {
+      "fits": 0,
+      "tables": 9,
+      "widest": 55
+    },
+    "airline": {
+      "fits": 0,
+      "tables": 3,
+      "widest": 28
+    },
+    "app_store": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 10
+    },
+    "authors": {
+      "fits": 1,
+      "tables": 5,
+      "widest": 6
+    },
+    "beer_factory": {
+      "fits": 0,
+      "tables": 7,
+      "widest": 22
+    },
+    "bike_share_1": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 24
+    },
+    "books": {
+      "fits": 0,
+      "tables": 15,
+      "widest": 7
+    },
+    "car_retails": {
+      "fits": 0,
+      "tables": 8,
+      "widest": 13
+    },
+    "cars": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 9
+    },
+    "chicago_crime": {
+      "fits": 0,
+      "tables": 7,
+      "widest": 15
+    },
+    "citeseer": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 2
+    },
+    "coinmarketcap": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 19
+    },
+    "college_completion": {
+      "fits": 0,
+      "tables": 4,
+      "widest": 62
+    },
+    "computer_student": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 6
+    },
+    "cookbook": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 16
+    },
+    "craftbeer": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 7
+    },
+    "disney": {
+      "fits": 1,
+      "tables": 5,
+      "widest": 7
+    },
+    "donor": {
+      "fits": 0,
+      "tables": 4,
+      "widest": 35
+    },
+    "european_football_1": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 8
+    },
+    "food_inspection": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 16
+    },
+    "genes": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 9
+    },
+    "hockey": {
+      "fits": 0,
+      "tables": 22,
+      "widest": 43
+    },
+    "human_resources": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 9
+    },
+    "ice_hockey_draft": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 20
+    },
+    "language_corpus": {
+      "fits": 1,
+      "tables": 6,
+      "widest": 6
+    },
+    "law_episode": {
+      "fits": 1,
+      "tables": 6,
+      "widest": 11
+    },
+    "legislator": {
+      "fits": 0,
+      "tables": 5,
+      "widest": 26
+    },
+    "mental_health_survey": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 4
+    },
+    "menu": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 20
+    },
+    "movie": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 11
+    },
+    "movie_3": {
+      "fits": 0,
+      "tables": 16,
+      "widest": 13
+    },
+    "movielens": {
+      "fits": 0,
+      "tables": 7,
+      "widest": 5
+    },
+    "movies_4": {
+      "fits": 0,
+      "tables": 17,
+      "widest": 13
+    },
+    "music_platform_2": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 6
+    },
+    "music_tracker": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 7
+    },
+    "olympics": {
+      "fits": 0,
+      "tables": 11,
+      "widest": 5
+    },
+    "professional_basketball": {
+      "fits": 0,
+      "tables": 9,
+      "widest": 43
+    },
+    "regional_sales": {
+      "fits": 1,
+      "tables": 6,
+      "widest": 16
+    },
+    "restaurant": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 5
+    },
+    "retail_complains": {
+      "fits": 1,
+      "tables": 6,
+      "widest": 18
+    },
+    "retail_world": {
+      "fits": 0,
+      "tables": 8,
+      "widest": 8
+    },
+    "retails": {
+      "fits": 0,
+      "tables": 8,
+      "widest": 16
+    },
+    "sales": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 5
+    },
+    "sales_in_weather": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 20
+    },
+    "shakespeare": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 5
+    },
+    "shooting": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 8
+    },
+    "simpson_episodes": {
+      "fits": 0,
+      "tables": 7,
+      "widest": 11
+    },
+    "soccer_2016": {
+      "fits": 0,
+      "tables": 21,
+      "widest": 13
+    },
+    "software_company": {
+      "fits": 1,
+      "tables": 5,
+      "widest": 21
+    },
+    "student_loan": {
+      "fits": 0,
+      "tables": 10,
+      "widest": 3
+    },
+    "synthea": {
+      "fits": 0,
+      "tables": 11,
+      "widest": 17
+    },
+    "trains": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 10
+    },
+    "university": {
+      "fits": 1,
+      "tables": 6,
+      "widest": 6
+    },
+    "video_games": {
+      "fits": 0,
+      "tables": 8,
+      "widest": 4
+    },
+    "world": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 15
+    }
+  },
+  "spider": {
+    "aan_1": {
+      "fits": 1,
+      "tables": 5,
+      "widest": 4
+    },
+    "address_1": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 8
+    },
+    "advertising_agencies": {
+      "fits": 0,
+      "tables": 7,
+      "widest": 9
+    },
+    "art_1": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 9
+    },
+    "bakery_1": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 4
+    },
+    "bbc_channels": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 5
+    },
+    "bike_racing": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 5
+    },
+    "boat_1": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 4
+    },
+    "book_1": {
+      "fits": 1,
+      "tables": 6,
+      "widest": 5
+    },
+    "book_press": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 7
+    },
+    "book_review": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 7
+    },
+    "car_racing": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 9
+    },
+    "car_road_race": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 8
+    },
+    "club_leader": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 4
+    },
+    "conference": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 5
+    },
+    "country_language": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 8
+    },
+    "cre_Doc_Workflow": {
+      "fits": 0,
+      "tables": 9,
+      "widest": 7
+    },
+    "cre_Doc_and_collections": {
+      "fits": 0,
+      "tables": 7,
+      "widest": 5
+    },
+    "cre_Students_Information_Systems": {
+      "fits": 0,
+      "tables": 15,
+      "widest": 7
+    },
+    "customers_and_orders": {
+      "fits": 1,
+      "tables": 5,
+      "widest": 8
+    },
+    "district_spokesman": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 6
+    },
+    "e_commerce": {
+      "fits": 0,
+      "tables": 8,
+      "widest": 13
+    },
+    "government_shift": {
+      "fits": 0,
+      "tables": 7,
+      "widest": 6
+    },
+    "headphone_store": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 7
+    },
+    "institution_sports": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 11
+    },
+    "movie_2": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 3
+    },
+    "online_exams": {
+      "fits": 0,
+      "tables": 7,
+      "widest": 9
+    },
+    "pilot_1": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 3
+    },
+    "planet_1": {
+      "fits": 1,
+      "tables": 6,
+      "widest": 6
+    },
+    "real_estate_rentals": {
+      "fits": 0,
+      "tables": 13,
+      "widest": 15
+    },
+    "region_building": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 6
+    },
+    "restaurant_bills": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 5
+    },
+    "sing_contest": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 5
+    },
+    "soccer_3": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 7
+    },
+    "tv_shows": {
+      "fits": 1,
+      "tables": 5,
+      "widest": 7
+    },
+    "university_rank": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 8
+    },
+    "vehicle_driver": {
+      "fits": 1,
+      "tables": 3,
+      "widest": 7
+    },
+    "vehicle_rent": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 10
+    },
+    "video_game": {
+      "fits": 1,
+      "tables": 4,
+      "widest": 7
+    },
+    "warehouse_1": {
+      "fits": 1,
+      "tables": 2,
+      "widest": 4
+    }
+  }
+}

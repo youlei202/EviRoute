@@ -1,0 +1,73 @@
+{
+  "commit": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "data": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606",
+  "images": {
+    "california_schools": {
+      "db_sha": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+      "layer": "sha256:8569ccfa46196208519bde00dc8b6e560678a03dc8eee9df99fcded4a3783c2b",
+      "manifest": "sha256:0bb601505723bbca82f3a1486ec455c0b0b22e8990ceb20b86fbc6d0e26c23de",
+      "size": 11116544
+    },
+    "card_games": {
+      "db_sha": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+      "layer": "sha256:0276b4212ff242b539f9e53b397fdf5fd5d2e6d9c856aeb8b5ae608d51ba8824",
+      "manifest": "sha256:e33b0bd6fbc89dabcbcfe056ce343db3729b6d07dd2294ccbc0662e148dd645a",
+      "size": 261820416
+    },
+    "codebase_community": {
+      "db_sha": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+      "layer": "sha256:930386ab044a4b31e0056fb989891671e3cb7e91b12a155a0d94962966ce90db",
+      "manifest": "sha256:d5de47e61f6beba9d632053598ab944a44d43bad0000853d3e730cc5492eb7c5",
+      "size": 481419264
+    },
+    "debit_card_specializing": {
+      "db_sha": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+      "layer": "sha256:5f5105b18d68ca94d8343f0149a1913c401edecdbf2bcc5794306321867ef83a",
+      "manifest": "sha256:ca1ea58625c5665629bf7c22777ab6ee227613de0a48745058ad5eae62ebc7eb",
+      "size": 34635776
+    },
+    "european_football_2": {
+      "db_sha": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+      "layer": "sha256:abd13f5508b88e42767d43aa1b48c3dd6fba5cabcea94b317253ed553c5ab1c6",
+      "manifest": "sha256:ce710892605633d68a640bd501a9cd34d302aabec9157bc777476e7cc1b62dc4",
+      "size": 597754880
+    },
+    "financial": {
+      "db_sha": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+      "layer": "sha256:da9a4cc478ae9e557ebe09c87bc5de73a6285efc73d5a74216fcda49c9e0ee71",
+      "manifest": "sha256:d56f3f6545e2535bec8fae451f40a5b0ad2a63fa263f9387efe93b5fc8b49352",
+      "size": 71294976
+    },
+    "formula_1": {
+      "db_sha": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+      "layer": "sha256:66b2ceb89e1944cae67540af2037956596f34eaf1a206a76b03362035bc586ef",
+      "manifest": "sha256:b4d5a2da1dde8f8a270ef3d097b710f98d897ee914cb06e5ad53538739457df7",
+      "size": 22360064
+    },
+    "student_club": {
+      "db_sha": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+      "layer": "sha256:0a3b5bbc328122c9a8df23b0aa60ee262d6bc23a1ac10d787ff5484f267f172d",
+      "manifest": "sha256:f874e1caf9daa5eea6c21b24a0600e547f3fd2e0fec9402d853ac6cc73f3b840",
+      "size": 2641920
+    },
+    "superhero": {
+      "db_sha": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+      "layer": "sha256:f08a59d7fa72ee0f719adc00fc1cc3cb6c721699b29146b05a00472c9e516488",
+      "manifest": "sha256:c96a0c7f7d3e7d2454b42bba4537da182395b916c121a55e4f2d0d84999dfec8",
+      "size": 237568
+    },
+    "thrombosis_prediction": {
+      "db_sha": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+      "layer": "sha256:908b4bb0961baf42e0508b62a70e4301d60ec51952ad7c25b04777bc29bb29a6",
+      "manifest": "sha256:cabfa205b797345599eab26cdbf43e855c88b60323458c2add7837f25c8f4d7e",
+      "size": 7327744
+    },
+    "toxicology": {
+      "db_sha": "4df4094208e0799d5e5f0e2b5bc5c415cf87b1208ebaf8f4c14c7af445b682c5",
+      "layer": "sha256:4e7958410b66a21959c5e5ec13abf303bc2693a769c30d94cff6064a28b59ca3",
+      "manifest": "sha256:c3b8424eac6214f50f7e5ac649549ce461e4936483d0bbf610d488916d16818e",
+      "size": 2678784
+    }
+  },
+  "repository": "3036197201/bird-mini-dev-sqlite"
+}

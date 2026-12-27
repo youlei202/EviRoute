@@ -1,0 +1,52 @@
+% Source: contrasts.csv, only nonempty agreement, unadjusted 95% limits.
+\begin{figure}[t]
+\centering
+\definecolor{ink}{RGB}{26,70,95}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,
+                    every node/.style={inner sep=0pt,outer sep=0pt}]
+  \node[anchor=west] at (0,0) {Data, model};
+  \node at (66,0) {Pair};
+  \node at (122,0) {Accuracy change};
+  \node[anchor=east] at (194,0) {$\Delta$ (pp)};
+  \node[anchor=east] at (236,0) {Gain/loss};
+  \draw[line width=.45pt] (0,-7) -- (236,-7);
+  \foreach \y/\groupname/\size in {-16/{BIRD, Qwen}/{1{,}055},
+        -45/{BIRD, Gemma}/{1{,}169},-78/{Spider, Qwen}/{1{,}281},
+        -107/{Spider, Gemma}/{851}}{
+    \node[anchor=west] at (0,\y) {\groupname};
+    \node[anchor=west] at (0,\y-12) {$n=\size$};
+  }
+  \draw[black!65,line width=.45pt] (122,-9) -- (122,-129);
+  \draw[black!45,line width=.4pt] (0,-67.5) -- (236,-67.5);
+  \foreach \y/\lo/\est/\hi/\deltaPP/\counts in {
+      -16/.1934/1.8957/3.9146/{+1.90}/{40/20},
+      -45/.7763/2.1386/3.7348/{+2.14}/{41/16},
+      -78/-1.2873/-.3903/.5968/{-0.39}/{22/27},
+      -107/.3875/2.4677/4.9262/{+2.47}/{29/8}}{
+    \node at (66,\y) {$C-M$};
+    \draw[ink,line width=.85pt] ({122+8.5*\lo},\y) -- ({122+8.5*\hi},\y);
+    \fill[ink] ({122+8.5*\est},\y) circle[radius=2.2pt];
+    \node[anchor=east] at (194,\y) {$\deltaPP$};
+    \node[anchor=east] at (236,\y) {\counts};
+  }
+  \foreach \y/\lo/\est/\hi/\deltaPP/\counts in {
+      -28/.5524/2.2749/4.3047/{+2.27}/{46/22},
+      -57/-.5771/1.1976/2.9493/{+1.20}/{44/30},
+      -90/-.9169/-.0781/.7716/{-0.08}/{23/24},
+      -119/-4.2440/-1.8801/.8439/{-1.88}/{26/42}}{
+    \node at (66,\y) {$C-I$};
+    \draw[line width=.7pt] ({122+8.5*\lo},\y) -- ({122+8.5*\hi},\y);
+    \draw[fill=white,line width=.8pt] ({120+8.5*\est},\y-2) rectangle ++(4,4);
+    \node[anchor=east] at (194,\y) {$\deltaPP$};
+    \node[anchor=east] at (236,\y) {\counts};
+  }
+  \draw[line width=.45pt] (79.5,-129) -- (164.5,-129);
+  \foreach \tick in {-4,-2,0,2,4}{
+    \draw[line width=.45pt] ({122+8.5*\tick},-129) -- ++(0,-2.5);
+    \node at ({122+8.5*\tick},-138) {$\tick$};
+  }
+\end{tikzpicture}
+\caption{After nonempty agreement, compare review with candidate-selected examples ($C$) to masked review ($M$) or immediate return ($I$). Lines give paired 95\% bootstrap intervals by database in percentage points (pp). Counts are requests.}
+\Description{On BIRD both contrasts have positive estimates for both models. On Spider both estimates are slightly negative for Qwen. For Gemma on Spider, examples improve on masked review by 2.47 points but trail immediate return by 1.88 points.}
+\label{fig:nonempty}
+\end{figure}

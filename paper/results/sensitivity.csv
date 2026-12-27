@@ -1,0 +1,13 @@
+panel,model,subset,arm,base,n,before,after,gains,losses,net,pp,confidence,lower,upper
+bird,32B,no_shared,safe_C,safe_Q,2002,1281,1288,53,46,7,0.34965,98.75,-0.856636,1.588972
+bird,32B,no_drift,safe_C,safe_Q,2043,1310,1316,55,49,6,0.293686,98.75,-0.917444,1.642848
+bird,32B,verified,safe_C,safe_Q,2010,1311,1317,55,49,6,0.298507,98.75,-0.928534,1.690143
+bird,Gemma31B,no_shared,safe_C,safe_Q,2002,1443,1445,17,15,2,0.0999,98.75,-0.547567,0.760856
+bird,Gemma31B,no_drift,safe_C,safe_Q,2047,1470,1472,18,16,2,0.097704,98.75,-0.553265,0.760883
+bird,Gemma31B,verified,safe_C,safe_Q,2010,1470,1472,18,16,2,0.099502,98.75,-0.559208,0.774813
+spider,32B,no_shared,safe_C,safe_Q,2067,1564,1568,35,31,4,0.193517,98.75,-1.182867,1.383591
+spider,32B,no_drift,safe_C,safe_Q,2147,1622,1627,37,32,5,0.232883,98.75,-1.142902,1.338449
+spider,32B,verified,safe_C,safe_Q,2139,1622,1627,37,32,5,0.233754,98.75,-1.142902,1.346063
+spider,Gemma31B,no_shared,safe_C,safe_Q,2067,1646,1652,18,12,6,0.290276,98.75,-0.299402,0.973259
+spider,Gemma31B,no_drift,safe_C,safe_Q,2147,1714,1720,19,13,6,0.27946,98.75,-0.289173,0.891921
+spider,Gemma31B,verified,safe_C,safe_Q,2139,1714,1720,19,13,6,0.280505,98.75,-0.289173,0.892021

@@ -1,0 +1,68 @@
+{
+  "bird": {
+    "against": {
+      "ambiqt": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      },
+      "extra87": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      },
+      "mini": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      },
+      "same185": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      },
+      "spider": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      }
+    },
+    "n": 2048,
+    "unique_q": 2047
+  },
+  "spider": {
+    "against": {
+      "ambiqt": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      },
+      "extra87": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      },
+      "mini": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      },
+      "same185": {
+        "ids": [],
+        "shared_files": [],
+        "shared_names": [],
+        "shared_normalized_questions": 0
+      }
+    },
+    "n": 2147,
+    "unique_q": 2142
+  }
+}

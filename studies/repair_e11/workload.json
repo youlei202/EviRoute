@@ -1,0 +1,72 @@
+{
+  "ambiqt_sha": "c0fbcfbad99999ec79182679483a32add40b90242850fe2703352bd49b828c9b",
+  "databases_zip": "242900cf8e4b92e56c2a44c79749fa71cedb41d0233a694c8baa2f83c73edd36",
+  "db_name_overlap": 0,
+  "dbs": {
+    "GeoNuclearData": {
+      "db_sha": "4802600b172d30b3c4da4d9a9864dfc893d72b67d868d23774a18dd3f9062f8b",
+      "n": 22,
+      "schema_sha": "a5840d669fc5a1c0375e30d5842a29b9e90f033a5f34b2e7886d51392ba7dfa0",
+      "tables": 1,
+      "test_sha": "492cf60c85cfeca3b2df7e1f8498dfe57c617d4dd040da48f87b0027c48c1149"
+    },
+    "GreaterManchesterCrime": {
+      "db_sha": "f522e872a6bc228146cfb2736c9e4c25f82acc2ffbcab79a4d901ed46099a3ec",
+      "n": 18,
+      "schema_sha": "f243a6afbc7a93bdbf0d40dd02441078d1771f55ef22edf2a3c7a89feb0efe1c",
+      "tables": 1,
+      "test_sha": "a92a0ac69626d298fd2060fed5ae12d7bbe706f98955cea9e3f9788ba301891a"
+    },
+    "Pesticide": {
+      "db_sha": "74242788e54f09da218bcbcaf9e93b5eaef645a163fc7be33a216b8f49d326de",
+      "n": 34,
+      "schema_sha": "9a467b276b80395a94a8183538675293d76e0394302401b393f4b4e9665ccf65",
+      "tables": 2,
+      "test_sha": "34a981ca6a89c19cf062b2bb4454fc0d53a963e51825e476d86888c96a54a897"
+    },
+    "StudentMathScore": {
+      "db_sha": "2d623b9f7a864049b4b96e6eb7c539f3a9b23fd98ee27caa2905fb86ad81d1d8",
+      "n": 19,
+      "schema_sha": "423af34df6cf6d320c6389f42b417ada3795b1aeb65293fef5968e1725c074f5",
+      "tables": 3,
+      "test_sha": "02793e70bb5da684d78d95c32aa87641c12426ffa8ff269163634d0d902ff4e0"
+    },
+    "TheHistoryofBaseball": {
+      "db_sha": "b5f45da0ed4247a99eb117b639d9cc0e57c5785b0558bda738c3455a7a36da17",
+      "n": 27,
+      "schema_sha": "caf94f2e20da696c96a35a12631159db7832ff0ba21cc945b395d293ac2f0abb",
+      "tables": 5,
+      "test_sha": "bfd69185d102e3a5853e0bf8547a7f83218fc5b52c87bf62d7a19ef4de6c6c21"
+    },
+    "USWildFires": {
+      "db_sha": "da96ab5032460d79684a579ff9b8f2ecb8069ccccbd53a922eaf277feb1d5b41",
+      "n": 25,
+      "schema_sha": "55d2a3d079183f8e712b7b544c5f1ba283e640ac88a49f9c51ca9983054f632a",
+      "tables": 1,
+      "test_sha": "c710a48db7e4b17eb1344276b150443307ca2c972019f86b40e53d53da5a6dac"
+    },
+    "WhatCDHipHop": {
+      "db_sha": "215dce88124384dd28facd42496ab2003a657eda6205c0cc7d0c126e10411059",
+      "n": 28,
+      "schema_sha": "3f21b74a1c05ededd195e20fc45be2a7279449b01e759860019ab1a282289ea3",
+      "tables": 2,
+      "test_sha": "3ff4db33983fbe793345497f8a3d68e5716d88bd6ae42d6b17407dc9ce541b01"
+    },
+    "WorldSoccerDataBase": {
+      "db_sha": "95739c921b94dec54895dd25211d917ab74d62cb1fcbcd5a473bbbfcefda4266",
+      "n": 12,
+      "schema_sha": "ee7d117033a2dd60994d84dc67dbb9c19dbd4813ecb178f40f43217628e86f78",
+      "tables": 2,
+      "test_sha": "6d3bc4c4fe2ca9c85ef722bbdc11fab2d3e7f75e3a3bb9120c14ac3fc4a70d83"
+    }
+  },
+  "n": 185,
+  "old_dbs": 20,
+  "prompt_source": "44f75f6a242ff79e96236eb560c6edb53d6231dd0e56b6d87b53d4e496cae992",
+  "prompts_sha": "33956e48f777ee254eec7c2c4cde999d7b828881da172c9f06444846559a919b",
+  "public_sha": "c88e38fe7fdc7d97c5da9d5c93c35a31274350bfd2493a7eda2a1c3fdfebca58",
+  "question_overlap": 0,
+  "refsql_sha": "d2eceff4da330d28a7e30a2a61026211e6a1babb505b2f80374783273d3ff1df",
+  "tables_sha": "5889f5944993200cf545e09b267c0f8bc5ef20e920d2e798d211e0abadef4735",
+  "upstream": "ab6325c9b5749f2f3509a1f64299bfa30396e6b0"
+}

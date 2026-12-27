@@ -1,0 +1,5 @@
+panel,model,n,databases,unique_references,unverifiable,ordered_references
+bird,32B,2048,55,2041,38,307
+bird,Gemma31B,2048,55,2041,38,307
+spider,32B,2147,40,1187,8,496
+spider,Gemma31B,2147,40,1187,8,496

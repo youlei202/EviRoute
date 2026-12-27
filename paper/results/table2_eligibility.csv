@@ -1,0 +1,5 @@
+panel,model,n,pair,both,agree,empty,nonempty
+bird,32B,2048,1597,1356,1152,97,1055
+bird,Gemma31B,2048,1488,1424,1239,70,1169
+spider,32B,2147,1678,1625,1406,125,1281
+spider,Gemma31B,2147,1098,1083,924,73,851

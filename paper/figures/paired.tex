@@ -1,0 +1,34 @@
+% Source: contrasts.csv, Spider, Gemma 4, both empty and nonempty agreement.
+% Gains and losses count direct score changes for each indicated pair.
+\begin{figure}[t]
+\centering
+\definecolor{ink}{RGB}{26,70,95}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,
+                    every node/.style={inner sep=0pt,outer sep=0pt}]
+  \node[anchor=west] at (0,0) {Comparison};
+  \node at (68,0) {Pair};
+  \node at (113,0) {Losses};
+  \node at (173,0) {Gains};
+  \node[anchor=east] at (235,0) {Net};
+  \draw[line width=.45pt] (0,-7) -- (235,-7);
+  \foreach \y/\question/\diff/\lost/\won/\net in {
+      -17/{Review alone}/{M-I}/41/8/{-33},
+      -31/{Show values}/{Q-M}/12/56/{+44},
+      -45/{Change fields}/{B-Q}/0/0/{0},
+      -59/{Reorder values}/{C-B}/5/10/{+5},
+      -78/{vs.\ stopping}/{C-I}/44/60/{+16}}{
+    \node[anchor=west] at (0,\y) {\question};
+    \node[anchor=east] at (80,\y) {$\diff$};
+    \fill[black!45] (142,\y-3.1) rectangle ({142-.92*\lost},\y+3.1);
+    \fill[ink] (142,\y-3.1) rectangle ({142+.92*\won},\y+3.1);
+    \node[anchor=east] at ({139-.92*\lost},\y) {\lost};
+    \node[anchor=west] at ({145+.92*\won},\y) {\won};
+    \node[anchor=east] at (235,\y) {$\net$};
+  }
+  \draw[black!75,line width=.45pt] (142,-9) -- (142,-84);
+  \draw[black!65,line width=.4pt] (0,-68) -- (235,-68);
+\end{tikzpicture}
+\caption{Gemma on 924 Spider agreements. Compare stopping ($I$), masked review ($M$), and examples selected by the question ($Q$) or by candidate SQL ($C$). $B$ orders $C$'s values by $Q$'s ranking rule. Only net counts add across rows. The last row compares $C$ directly with $I$.}
+\Description{Review alone lost 41 answers and gained 8. Showing values lost 12 and gained 56. Changing fields lost and gained none. Reordering lost 5 and gained 10. Candidate-based review versus stopping lost 44 and gained 60.}
+\label{fig:paired}
+\end{figure}
