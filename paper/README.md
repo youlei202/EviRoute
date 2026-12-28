@@ -1,4 +1,4 @@
-# When Should a Data Agent Investigate Further? Policy Improvements under a SQL Review Budget
+# Can a Data Agent Compensate for Narrower Probes with More SQL Reviews?
 
 Hongrun Ren, Yun Xiong, Haixu Xiong, Yangyong Zhu, and Lei You
 
@@ -13,16 +13,17 @@ python3 -B paper/test_evidence.py
 ```
 
 The first command verifies [input hashes](inputs.sha256), rebuilds the
-comparison and policy results, and checks 372 data cells in the nine
-[table bodies](table_rows.tex) plus the numbers in all five [figures](figures).
+comparison and policy results, and checks 388 data cells in the nine
+[table bodies](table_rows.tex) plus the numbers in all six [figures](figures).
 It also checks the quota algorithm against exhaustive schedules and every
 point on the recorded discovery curves. It rebuilds the held-out results,
-checks the loss probability at 79,365 small quotas and validates the field
-budget comparisons. The second runs unit tests for agreement,
+checks 79,365 regression risks and 652,795 strict comparisons on small
+batches, then scans the 18 combinations of workloads and field budgets.
+It checks both new figures against the [generated coordinates](budget_figures.py). The second runs unit tests for agreement,
 scoring and prompt reuse.
 
 To keep the regenerated CSVs, choose a new directory. It will contain the
-original comparison files, `policy_costs.csv` and the `theory/` and `revision/` subdirectories.
+original comparison files, `policy_costs.csv` and the `theory/`, `revision/` and `two_budgets/` subdirectories.
 
 ```bash
 python3 -B paper/reproduce.py --output reproduced
@@ -30,6 +31,21 @@ python3 -B paper/reproduce.py --output reproduced
 
 With a separate LaTeX checkout, `python3 -B check_tables.py /path/to/paper`
 checks the table data in its `sections/*.tex` files directly.
+
+## Read the two budget figures
+
+[Figure 1](figures/success.tex) shows the minimum chance of success over
+all old schedules for Spider with Qwen at 2 × 8. Its horizontal window is
+40 to 620 slots. Subtract the failure percentages in [example.csv](../studies/repair_e16/results/example.csv)
+from 100. At 282 slots the mean comparison first holds, while the strict
+success probability can be just 40.44%.
+
+[Figure 3](figures/budgets.tex) uses the [thresholds](../studies/repair_e16/results/caps.csv)
+from 16 discovery settings. The two reserved batches only have the original
+field budget. The [E16 guide](../studies/repair_e16/README.md) describes the
+post hoc analysis, including refitting the masked scheduler. Running
+`python3.12 -BS paper/budget_figures.py` checks both sets of drawing coordinates.
+Use `--output` with a separate directory to export the two TeX data files.
 
 ## Follow one comparison
 
@@ -67,26 +83,30 @@ workload, field budgets, learned scores, timings and reference checks.
 | --- | --- | --- |
 | Table 1 | Agreement screening | [Eligibility](results/table2_eligibility.csv) |
 | Table 2 | Sharp bounds and margin sensitivity | [Agreement](../theory/results/agreement.csv) · [Sensitivity](../theory/results/sensitivity.csv) · [Win and loss counts](../policy_costs.csv) |
-| Table 3 | Expected gain and worst loss probability | [Quotas](../studies/repair_e15/results/risk.csv) · [Transfer](../studies/repair_e15/results/transfer.csv) |
-| Table 4 | Equal quotas and fixed reviewer inputs | [Allocation](../studies/repair_e15/results/selection.csv) · [Paired intervals](../studies/repair_e15/results/paired.csv) |
-| Table 5 | Shared reference lookups | [Audit](../theory/results/audit.csv) |
+| Table 3 | Field counts, margins and changes between endpoints | [Field caps](../studies/repair_e15/results/caps.csv) · [Paired contrasts](../studies/repair_e16/results/contrast.csv) · [Omitting one database](../studies/repair_e16/results/sensitivity.csv) |
+| Table 4 | Quotas for all schedules and specified schedules | [Risk](../studies/repair_e15/results/risk.csv) · [Strict thresholds](../studies/repair_e16/results/caps.csv) · [Old schedules](../studies/repair_e16/results/incumbent.csv) · [Transfer](../studies/repair_e16/results/transfer.csv) |
+| Table 5 | Equal quotas and fixed reviewer inputs | [Allocation](../studies/repair_e15/results/selection.csv) · [Paired intervals](../studies/repair_e15/results/paired.csv) |
 | Table 6 | Shared errors and recoveries | [Errors](results/table4_shared_errors.csv) |
 | Table 7 | Actions on the same histories | [Comparisons](results/table3_agreement.csv) · [F](../theory/results/agreement.csv) |
 | Table 8 | Two wordings of the rentals request | [Rentals](results/table1_rentals.csv) |
-| Table 9 | Four field budgets | [Budgets](../studies/repair_e15/results/caps.csv) · [Large schemas](../studies/repair_e15/results/large.csv) |
+| Table 9 | Minimum reference lookups for the original margins | [Audit](../theory/results/audit.csv) |
 | Supplement | Probe costs, reference checks and empty answers | [Probes](../studies/repair_e15/results/probe.csv) · [Lookups](../studies/repair_e15/results/reference.csv) · [Mixture](../studies/repair_e15/results/mixture.csv) |
-| Figure 1 | BIRD with Qwen, two correctness matrices | [Counts](../policy_costs.csv) · [TikZ](figures/policy.tex) |
-| Figure 2 | Quota curves through 20% of each group | [All quotas](../theory/results/curve.csv) · [Coordinates](figures/quota-points.tex) · [TikZ](figures/quotas.tex) |
-| Figure 3 | Nonempty agreements | [Comparisons](results/figure2_nonempty.csv) · [TikZ](figures/nonempty.tex) |
-| Figure 4 | Spider with Gemma, paired changes | [Comparisons](results/figure1_paired.csv) · [TikZ](figures/paired.tex) |
-| Figure 5 | Examples and planning on the full workloads | [Comparisons](results/figure3_workloads.csv) · [TikZ](figures/workloads.tex) |
+| Figure 1 | Probability of nonloss and strict advantage | [All quotas](../studies/repair_e16/results/example.csv) · [TikZ](figures/success.tex) |
+| Figure 2 | BIRD with Qwen, two correctness matrices | [Counts](../policy_costs.csv) · [TikZ](figures/policy.tex) |
+| Figure 3 | Three thresholds at four field budgets | [Thresholds](../studies/repair_e16/results/caps.csv) · [TikZ](figures/budgets.tex) |
+| Figure 4 | Nonempty agreements | [Comparisons](results/figure2_nonempty.csv) · [TikZ](figures/nonempty.tex) |
+| Figure 5 | Spider with Gemma, paired changes | [Comparisons](results/figure1_paired.csv) · [TikZ](figures/paired.tex) |
+| Figure 6 | Examples and planning on the full workloads | [Comparisons](results/figure3_workloads.csv) · [TikZ](figures/workloads.tex) |
 
-Tables 9 and 10 and Figure 5 use the `main` branch, which starts with a
+The earlier [expectation curves](figures/quotas.tex) remain available
+with their [source data](../theory/results/curve.csv) as a supplementary check.
+
+Figure 6 uses the `main` branch, which starts with a
 repair pass on all 2,048 BIRD and 2,147 Spider requests per model.
 The prefix `safe_` applies shared guards. The `joint` and `selective`
 entries in this branch also use the guards. The paired intervals resample
-databases with 4,000 draws and seed 20261227. Figure 5(a) uses 95%
-intervals without guards. Figure 5(b) uses 98.75% intervals with guards
+databases with 4,000 draws and seed 20261227. Figure 6(a) uses 95%
+intervals without guards. Figure 6(b) uses 98.75% intervals with guards
 for the four planned comparisons. All four of these intervals include zero.
 
 Supporting files cover [schema size](results/schema_size.csv),

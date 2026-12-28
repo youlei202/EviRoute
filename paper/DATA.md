@@ -69,3 +69,13 @@ IDs to result bags and prompts. It does not emit SQL text, returned
 values, question text, credentials, or model reasoning. The example
 filter names are presentation labels for two requests and never
 participate in scoring.
+
+## Field budgets and old schedules
+
+The [replication files](../studies/repair_e15/README.md) extend the
+four discovery inputs with reserved BIRD and narrower field plans.
+The [new score file](../studies/repair_e16/data/masked.jsonl.gz) stores
+only the panel, model, database, request ID and masked-review prediction.
+The [analysis guide](../studies/repair_e16/README.md) explains the
+training splits, the six output CSVs and the distinction between failure
+percentages in those files and success percentages in Figure 1.

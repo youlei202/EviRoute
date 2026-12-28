@@ -1,27 +1,58 @@
 # EviRoute
 
-## When Should a Data Agent Investigate Further? Policy Improvements under a SQL Review Budget
+## Can a Data Agent Compensate for Narrower Probes with More SQL Reviews?
 
-Two SQL drafts can agree on the wrong answer. Which agreements should a
-data agent reopen, and how many reviews can it afford to displace?
-We analyze two changes to an existing policy. One prioritizes agreements
-on zero rows for review with database examples. The other restricts when
-the SQL drafts can change the fields sampled for review.
+Two SQL drafts agree. Should the agent reopen the answer and inspect sample
+values? We give priority to requests where both results are empty. A field
+budget limits the tables and columns sampled per probe. A review quota
+limits the number of requests reopened in the batch.
 
-Run the offline reproduction from the repository root with Python 3.12
-and its standard library.
+We count how many correct answers the change gains over a schedule that
+stops or reviews without seeing new observations. At each field budget we
+ask when this gain exceeds the most a policy could lose by restricting the
+drafts' choice of fields. Both policy changes must fit the same review quota.
+
+### Reproduce the results offline
+
+Run these commands from the repository root with Python 3.12 and its
+standard library. They use the recorded outcomes without database access,
+model calls or training.
 
 ```bash
-python3 -B paper/reproduce.py
-python3 -B paper/test_evidence.py
+python3.12 -BS paper/reproduce.py
+python3.12 -BS paper/test_evidence.py
 ```
 
-The first command verifies the input manifests, reconstructs the nine
-tables and five figures, and tests both quota algorithms. The package
-contains recorded model decisions and probe measurements. The offline
-checks use no network, SQL executions, training jobs or model calls.
+The [paper index](paper/README.md) maps nine tables and six figures to
+their sources. The [algorithm guide](theory/README.md) includes examples
+of the allocation rule, the linear scan and the exact risk calculation.
 
-## Results
+### How many reviews suffice?
+
+On Spider with Qwen3-32B, 125 of 1,406 agreements return no rows.
+A larger quota first permits more reviews with examples. Once all 125
+are covered, extra slots can retain earlier reviews on other requests.
+
+| Tables × columns per table | Minimum gain L | Maximum loss U | First mean crossing K∗ | Nonloss K95 | Strict K⁺95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 × 4 | 12 | 21 | None | 182 | None |
+| 2 × 8 | 22 | 16 | 282 | 112 | 560 |
+| 4 × 12 | 34 | 6 | 96 | 91 | 105 |
+| 6 × 24 | 35 | 0 | 81 | 90 | 92 |
+
+L and U are the bounds at full quota. K∗ compares the minimum expected
+gain and maximum loss under a shared quota. K95 allows ties with the old
+schedule. K⁺95 requires a gain strictly larger than the loss bound.
+Each 95% threshold applies to every old schedule, separately at that quota
+and each larger one. Probability comes from the allocation draws on
+fixed scored histories. A strict threshold exists exactly when L > U.
+
+At 2 × 8 the minimum probability of strict success is just 40.44% at 282
+slots. It reaches 95% at 560. At 1 × 4 it is zero at every quota. See the
+[full curve](studies/repair_e16/results/example.csv) for 2 × 8 and
+[all 18 comparisons](studies/repair_e16/results/caps.csv).
+
+### What changes with the workload?
 
 The discovery set has 4,195 requests on 95 BIRD and Spider databases.
 The [frozen replication](studies/repair_e15/PLAN.md) adds all 1,829
@@ -29,34 +60,32 @@ requests from 14 previously reserved BIRD databases. Both models attempt
 each request. Eligibility requires two distinct drafts returning equal
 widths and identical typed bags of rows.
 
-| Panel | Model | Agreements | Minimum gain L | Maximum loss U | First strict crossing K∗ | First persistent K95 | Both |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| BIRD | Qwen3-32B | 1,152 | 34 | 2 | 83 | 83 | 83 |
-| BIRD | Gemma 4 31B IT | 1,239 | 21 | 0 | 73 | 77 | 77 |
-| Spider | Qwen3-32B | 1,406 | 35 | 0 | 81 | 90 | 90 |
-| Spider | Gemma 4 31B IT | 924 | 24 | 0 | 21 | 30 | 30 |
-| Reserved BIRD | Qwen3-32B | 1,060 | 27 | 7 | 102 | 90 | 102 |
-| Reserved BIRD | Gemma 4 31B IT | 864 | 12 | 0 | 109 | 145 | 145 |
+At the original budget of 6 tables and 24 columns per table, the
+strict thresholds change when the old scheduler is specified.
 
-**L** is the least gain from providing examples on empty agreements
-over any policy that stops or reviews without new observations.
-**U** is the most a policy can lose when the drafts can reorder the
-same sampled fields but cannot change the field set. Under a shared
-review limit, **K∗** is the first quota where the minimum expected
-gain exceeds the maximum loss. **K95** bounds the worst probability of
-losing to the original schedule by 5% at that quota and every larger
-quota. Only review allocation is random. Both numbers use scored histories.
+| Batch | Model | Agreements | K⁺95, any schedule | K⁺95, stop | K⁺95, learned masked review |
+| --- | --- | ---: | ---: | ---: | ---: |
+| BIRD | Qwen3-32B | 1,152 | 89 | 13 | 13 |
+| BIRD | Gemma 4 31B IT | 1,239 | 83 | 5 | 17 |
+| Spider | Qwen3-32B | 1,406 | 92 | 6 | 6 |
+| Spider | Gemma 4 31B IT | 924 | 32 | 8 | 8 |
+| Reserved BIRD | Qwen3-32B | 1,060 | 107 | 32 | 32 |
+| Reserved BIRD | Gemma 4 31B IT | 864 | 163 | 12 | 12 |
 
-With a fixed reviewer, 365 reviews of empty agreements recover 155 of the
-176 net additional correct answers from reviewing all 4,721 discovery
-agreements. A learned selector recovers 145. The selectors recover 51
-and 52, respectively, in the replication. The two original BIRD quota
-fractions fail both transfer tests. Restricting the probe to one table
-and four columns makes L − U negative in every discovery group.
+The original prediction L > U held on both reserved batches. Transferring
+the original BIRD quota fractions failed to control risk. The new strict
+thresholds and [specified schedulers](studies/repair_e16/results/incumbent.csv)
+are retrospective analyses of the same records. The learned scheduler
+uses discovery data only for its reserved predictions.
 
-- [Algorithm guide](theory/README.md) · [Expected gain](theory/transfer.py) · [Exact loss probability](theory/risk.py)
-- [Paper index](paper/README.md) · [Record format](paper/DATA.md)
-- [Replication and stress tests](studies/repair_e15/README.md) · [Results](studies/repair_e15/results)
+With the same reviewer and 365 slots, empty priority gains 155 answers
+on discovery and a learned selector gains 145. With 169 slots on reserved
+BIRD they gain 51 and 52. This selector predicts the value of showing
+examples. The learned scheduler above predicts the value of masked review.
+
+- [Study sources](paper/SOURCES.md) · [Record format](paper/DATA.md)
+- [Frozen replication and stress tests](studies/repair_e15/README.md)
+- [Two budgets and fixed schedules](studies/repair_e16/README.md) · [Results](studies/repair_e16/results)
 
 The remaining sections describe the earlier routing experiments.
 

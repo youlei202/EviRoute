@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the SQL review policies, nine tables and five figures offline."""
+"""Reproduce the SQL review policies, nine tables and six figures offline."""
 
 import argparse
 import csv
@@ -10,12 +10,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+import budget_figures
 from evidence import GROUPS, HERE, score
 from tables import build
 
 
 def verify_policy_figure(costs):
-    """Figure 1 uses two overlapping subsets of the BIRD Qwen agreements."""
+    """Figure 2 uses two overlapping subsets of the BIRD Qwen agreements."""
     data = next(
         r for r in costs if (r["panel"], r["model"], r["policy"]) == ("bird", "32B", "T(I)")
     )
@@ -46,11 +47,13 @@ def verify_policies(folder):
     verify_policy_figure(csv.DictReader(costs.splitlines()))
     run("theory/test_risk.py")
     run("studies/repair_e15/verify.py", "--output", folder.resolve() / "revision")
+    run("studies/repair_e16/verify.py", "--output", folder.resolve() / "two_budgets")
+    budget_figures.check(folder / "two_budgets")
     run("check_tables.py")
 
 
 def verify_figures(files):
-    """Match the plotted coordinates, signs and counts in Figures 3 through 5."""
+    """Match the plotted coordinates, signs and counts in Figures 4 through 6."""
     figures = HERE / "figures"
     bars = re.findall(
         r"\{([IMQBC])-([IMQBC])\}/(\d+)/(\d+)/\{([+-]?\d+)\}", (figures / "paired.tex").read_text()
@@ -106,16 +109,14 @@ def reproduce(folder):
         score.save(folder / (name + ".csv"), rows)
     verify_files(folder, HERE / "results")
     verify_policies(folder)
-    print("Verified 9 tables and 5 figures, including 25 paired comparisons in Figures 3–5.")
+    print("Verified 9 tables and 6 figures, including 25 paired comparisons in Figures 4–6.")
     print("Sharp bounds in correct answers. Quotas count reviews on a fixed batch.")
-    with (folder / "revision/margin.csv").open() as a, (folder / "revision/risk.csv").open() as q:
-        primary = (r for r in csv.DictReader(a) if r["scenario"] == "standard")
-        for r, quota in zip(primary, csv.DictReader(q), strict=True):
-            assert (r["panel"], r["model"]) == (quota["panel"], quota["model"])
+    with (folder / "two_budgets/caps.csv").open() as fp:
+        for r in csv.DictReader(fp):
             print(
-                f"{r['panel']:8} {r['model']:9} N={r['N']:>4}   "
-                f"L={r['L']}   U={r['U']}   K*={quota['Kstar']}   "
-                f"K95={quota['K95']}   joint={quota['joint']}"
+                f"{r['panel']:8} {r['model']:9} {r['cap']:5}  N={r['N']:>4}   "
+                f"L={r['L']:>2}   U={r['U']:>2}   K*={r['Kstar'] or '-':>3}   "
+                f"K95={r['K95']:>3}   K+95={r['strict_over_U_95'] or '-':>3}"
             )
     with (folder / "theory/audit.csv").open() as f:
         groups = list(csv.DictReader(f))

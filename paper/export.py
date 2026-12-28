@@ -19,7 +19,7 @@ from cross import replay_issues
 
 
 def filter_name(sql, initial):
-    """Human-readable labels for the two worked examples in Table 1 only."""
+    """Human-readable labels for the two worked examples in Table 8 only."""
     if sql == initial:
         return "Keep"
     if "user_category_code = 'Senior Citizen'" in sql:

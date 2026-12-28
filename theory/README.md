@@ -97,41 +97,86 @@ The second compares the scan with direct maximization on small count
 tables and checks the first strict crossing and its persistence on
 all four recorded curves. The third exports a new directory of CSVs.
 
-## Single-batch loss probability
+## How many slots make the gain reliable?
 
-[Risk](risk.py) takes the same budget counts and the number of cases
-where Q spoils an initially correct empty result. It computes the largest
-probability of a strict loss against any feasible I/M schedule selected
-before the allocation draw. The threshold is inclusive and must hold
-separately at every larger quota. It returns `None` if no quota qualifies.
+[Risk](risk.py) evaluates one batch at a fixed field budget. The inputs
+are the same budget counts and the number of cases where Q spoils an
+initially correct empty result. For an integer target `c` at least
+zero, `Risk(batch, negative, target=c).loss(k)` gives the largest
+probability of gaining fewer than `c` correct answers over any feasible
+I/M schedule. Each schedule is chosen before the allocation draw. The
+probability comes from sampling calls without replacement. Outputs and
+reference labels stay fixed.
+
+`threshold(limit)` finds the first positive quota where the failure
+probability is at most `limit` there and separately at every larger
+quota. Its default is 1/20. It returns `None` if no quota qualifies.
+For a nonempty batch and a limit below one, the threshold exists
+exactly when L ≥ c. The implementation uses exact fractions and takes
+O(N + e² log(N + 1)) arithmetic operations including the initial scan.
+
+* The default target of zero permits ties with the old schedule and
+  gives K95, the quota for avoiding a regression.
+* A target of U + 1 gives K⁺95, the quota for strictly beating the maximum
+  loss from restricting field selection. When k ≤ U, the old schedule
+  that always stops already forces failure against either U or k.
+  When k > U, the field loss bound is U. If L ≤ U, even a single
+  quota has worst-case success probability at most one half.
+* `joint_quota` gives the larger of K95 and the first strict crossing
+  in **expectation**, K∗, when both exist. A batch can meet these two
+  criteria well before reaching K⁺95.
+
+The Spider Qwen batch with two tables and eight columns per table has
+U = 16. At 282 slots the minimum expected gain exceeds 16, yet
+guaranteeing at least 17 extra hits with 95% probability takes 560 slots.
 
 ```python
+from fractions import Fraction
 from theory.risk import Risk, joint_quota
 from theory.transfer import Budget
 
-# Discovery BIRD with Gemma, from results/quotas.csv. No correct empty spoils.
-batch = Budget(1239, 70, 32, 11, 22, 33)
-r = Risk(batch, negative=0)
-assert round(100 * float(r.loss(73)), 2) == 26.12
-assert r.threshold() == 77
-assert joint_quota(batch, negative=0, upper=0) == 77
+batch = Budget(1406, 125, 43, 21, 15, 11)
+u = 16
+assert Risk(batch, negative=3).threshold() == 112
+assert batch.lower(281) == u < batch.lower(282)
+assert joint_quota(batch, negative=3, upper=u) == 282
+advantage = Risk(batch, negative=3, target=u + 1)
+assert advantage.threshold() == 560
+assert advantage.loss(559) > Fraction(1, 20) >= advantage.loss(560)
 ```
 
-The [evaluation](../studies/repair_e15/evaluate.py) builds the budget
-from the paired I, M and Q scores. It computes K∗, K95 and the smallest
-quota that meets both criteria. Sampling targets the empty agreements
-first, then keeps a uniform subset of the original nonempty reviews.
-No new model or question is sampled in the probability calculation.
+### Compare with one known schedule
+
+`fixed_risk(effects, k, inside, outside, target=c)` returns the exact
+failure probability for a given schedule. Supply two triples of counts
+ordered by gain (+1, 0, −1). The first counts Q minus I on all empty
+agreements. The second counts M minus I on scheduled nonempty agreements
+only. The integer `inside` sums M minus I on scheduled empty agreements.
+For a strict comparison set `c = min(k, u) + 1`. A fixed schedule can
+lose a hit on one request and the new schedule can rescue another,
+yielding two extra hits with just one slot.
+
+```python
+from theory.risk import fixed_risk
+
+assert fixed_risk((1, 0, 0), 1, 0, (0, 0, 1), target=2) == 0
+```
 
 `protected_plan` checks if the quota covers every empty agreement and
 every planned nonempty review. It keeps the old schedule if those calls
 would exceed the quota. A blanket guarantee of no losses still requires
 L ≥ 0 for the target batch.
 
+### Check the probabilities
+
 ```bash
 python3 -B theory/test_risk.py
 ```
 
-The test enumerates small schedules, retained subsets and four tolerances.
-It checks all 79,365 individual quota risks, plus joint thresholds and
-the fallback rule on smaller instances.
+The test enumerates schedules and retained subsets on 9,867 count
+configurations through N = 8, including empty batches and zero quota.
+It checks 79,365 risks of regression and 652,795 strict comparisons
+for every U from zero through N, plus thresholds at four tolerances.
+Through N = 6 it checks 22,022 fixed-schedule cases for target zero and
+111,683 for positive targets. It also checks the joint criterion,
+fallback rule and the Spider example above.

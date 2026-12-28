@@ -26,22 +26,38 @@ Spider & Qwen & 1,406 & 125 & 50 & 85 & 38/3 & 35 & 19 & 0/1 & 0 & 2.49 & $[0.56
 \bottomrule
 \end{tabular*}
 
-% Table 3  \label{tab:quota}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}
+% Table 3  \label{tab:caps}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{4}{rrrr}r@{}}
 \toprule
-Data & Model & $e$ & $s$ & $g_E$ & $g_O$ & $K_\star$ & $L_{K_\star}$ & $R(K_\star)$ & $K_{95}$ & $R(K_{95}{-}1)$ & $R(K_{95})$\\
+&&\multicolumn{4}{c}{$1\times4$}&\multicolumn{4}{c}{$2\times8$}&\multicolumn{4}{c}{$4\times12$}&\multicolumn{4}{c}{$6\times24$} & Wide $-$ narrow\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}\cmidrule(lr){15-18}
+Data & Model & $|D|$ & $L$ & $U$ & $G$ & $|D|$ & $L$ & $U$ & $G$ & $|D|$ & $L$ & $U$ & $G$ & $|D|$ & $L$ & $U$ & $G$ & Difference (pp)\\
 \midrule
-BIRD & Qwen & 97 & 39 & 5 & 26 & 83 & $230/97$ & 4.65\% & 83 & 7.97\% & 4.65\%\\
- & Gemma & 70 & 32 & 11 & 22 & 73 & $2/31$ & 26.12\% & 77 & 7.38\% & 4.92\%\\
-Spider & Qwen & 125 & 56 & 21 & 15 & 81 & $36/125$ & 39.08\% & 90 & 5.06\% & 3.39\%\\
- & Gemma & 73 & 28 & 4 & 4 & 21 & $4/73$ & 39.52\% & 30 & 5.43\% & 3.86\%\\
-\midrule
-Reserved & Qwen & 110 & 39 & 12 & 17 & 102 & $394/55$ & 0.00\% & 90 & 6.24\% & 4.09\%\\
- & Gemma & 59 & 12 & 0 & 22 & 109 & $10/109$ & 39.01\% & 145 & 5.12\% & 4.82\%\\
+BIRD & Qwen & 627 & 13 & 23 & $-10$ & 473 & 19 & 22 & $-3$ & 186 & 31 & 9 & 22 & 95 & 34 & 2 & 32 & 3.65 [1.67, 5.70]\\
+& Gemma & 684 & 5 & 12 & $-7$ & 534 & 8 & 21 & $-13$ & 213 & 19 & 5 & 14 & 100 & 21 & 0 & 21 & 2.26 [0.90, 3.93]\\
+Spider & Qwen & 583 & 12 & 21 & $-9$ & 330 & 22 & 16 & 6 & 80 & 34 & 6 & 28 & 19 & 35 & 0 & 35 & 3.13 [0.88, 6.34]\\
+& Gemma & 446 & 8 & 14 & $-6$ & 272 & 21 & 11 & 10 & 68 & 26 & 2 & 24 & 14 & 24 & 0 & 24 & 3.25 [0.70, 6.07]\\
 \bottomrule
 \end{tabular*}
 
-% Table 4  \label{tab:selection}
+% Table 4  \label{tab:quota}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrrrr@{}}
+\toprule
+&&\multicolumn{4}{c}{Batch counts}&\multicolumn{4}{c}{All $I/M$ schedules}&\multicolumn{2}{c}{Always stop}&\multicolumn{2}{c}{Learned $M$}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
+Data & Model & $e$ & $s$ & $g_E$ & $g_O$ & $K_\star$ & $R(K_\star)$ & $K_{95}$ & $K^+_{95}$ & $K_{95}$ & $K^+_{95}$ & $K_{95}$ & $K^+_{95}$\\
+\midrule
+BIRD & Qwen & 97 & 39 & 5 & 26 & 83 & 4.65\% & 83 & 89 & 1 & 13 & 1 & 13\\
+ & Gemma & 70 & 32 & 11 & 22 & 73 & 26.12\% & 77 & 83 & 1 & 5 & 14 & 17\\
+Spider & Qwen & 125 & 56 & 21 & 15 & 81 & 39.08\% & 90 & 92 & 1 & 6 & 1 & 6\\
+ & Gemma & 73 & 28 & 4 & 4 & 21 & 39.52\% & 30 & 32 & 1 & 8 & 1 & 8\\
+\midrule
+Reserved & Qwen & 110 & 39 & 12 & 17 & 102 & 0.00\% & 90 & 107 & 1 & 32 & 1 & 32\\
+ & Gemma & 59 & 12 & 0 & 22 & 109 & 39.01\% & 145 & 163 & 1 & 12 & 1 & 12\\
+\bottomrule
+\end{tabular*}
+
+% Table 5  \label{tab:selection}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrrrr@{}}
 \toprule
 &&&&\multicolumn{5}{c}{Allocation at fixed $Q$} & \multicolumn{4}{c}{Other inputs on $E$} & Reference\\
@@ -55,20 +71,6 @@ Spider & Qwen & 1,406 & 125 & 5.16 & 6 & 9 & 52 & \textbf{56} & 20 & 57 & 57 & 5
 \midrule
 Reserved & Qwen & 1,060 & 110 & 6.02 & 4 & 7 & \textbf{39} & \textbf{39} & 12 & 42 & 45 & 49 & 58\\
  & Gemma & 864 & 59 & 1.71 & 0 & 0 & \textbf{13} & 12 & 0 & 11 & 10 & 18 & 25\\
-\bottomrule
-\end{tabular*}
-
-% Table 5  \label{tab:audit}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
-\toprule
-&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{Active}\\
-\cmidrule(lr){2-4}\cmidrule(l){5-7}
-Data & Histories & Requests & Groups & Histories & Requests & Groups\\
-\midrule
-BIRD & 2,391 & 1,574 & 1,570 & 114 & 93 & 92\\
-Spider & 2,330 & 1,583 & 967 & 126 & 97 & 65\\
-\midrule
-Total & 4,721 & 3,157 & 2,537 & 240 & 190 & 157\\
 \bottomrule
 \end{tabular*}
 
@@ -112,16 +114,16 @@ ID & $Q$ & $C$ & Shared & $Q$ & $B$ & $C$\\
 \bottomrule
 \end{tabular*}
 
-% Table 9  \label{tab:caps}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{4}{rrrr}@{}}
+% Table 9  \label{tab:audit}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-&&\multicolumn{4}{c}{$1\times4$}&\multicolumn{4}{c}{$2\times8$}&\multicolumn{4}{c}{$4\times12$}&\multicolumn{4}{c}{$6\times24$}\\
-\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}\cmidrule(lr){15-18}
-Data & Model & $|D|$ & $L$ & $U$ & $G$ & $|D|$ & $L$ & $U$ & $G$ & $|D|$ & $L$ & $U$ & $G$ & $|D|$ & $L$ & $U$ & $G$\\
+&\multicolumn{3}{c}{All}&\multicolumn{3}{c}{Active}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Data & Histories & Requests & Groups & Histories & Requests & Groups\\
 \midrule
-BIRD & Qwen & 627 & 13 & 23 & $-10$ & 473 & 19 & 22 & $-3$ & 186 & 31 & 9 & 22 & 95 & 34 & 2 & 32\\
-& Gemma & 684 & 5 & 12 & $-7$ & 534 & 8 & 21 & $-13$ & 213 & 19 & 5 & 14 & 100 & 21 & 0 & 21\\
-Spider & Qwen & 583 & 12 & 21 & $-9$ & 330 & 22 & 16 & 6 & 80 & 34 & 6 & 28 & 19 & 35 & 0 & 35\\
-& Gemma & 446 & 8 & 14 & $-6$ & 272 & 21 & 11 & 10 & 68 & 26 & 2 & 24 & 14 & 24 & 0 & 24\\
+BIRD & 2,391 & 1,574 & 1,570 & 114 & 93 & 92\\
+Spider & 2,330 & 1,583 & 967 & 126 & 97 & 65\\
+\midrule
+Total & 4,721 & 3,157 & 2,537 & 240 & 190 & 157\\
 \bottomrule
 \end{tabular*}

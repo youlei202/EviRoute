@@ -1,0 +1,7 @@
+panel,model,target,original_K,original_N,K,N,L_K,U_K,R_at_pct,strict_at_pct
+reserved,32B,Kstar,83,1152,77,1060,-17/10,7,69.66906139,99.99920387
+reserved,32B,K95,83,1152,77,1060,-17/10,7,69.66906139,99.99920387
+reserved,32B,strict_over_U_95,89,1152,82,1060,4/55,7,39.28585796,99.98699153
+reserved,Gemma31B,Kstar,73,1239,51,864,-686/59,0,100.0,100.0
+reserved,Gemma31B,K95,77,1239,54,864,-650/59,0,100.0,100.0
+reserved,Gemma31B,strict_over_U_95,83,1239,58,864,-602/59,0,100.0,100.0

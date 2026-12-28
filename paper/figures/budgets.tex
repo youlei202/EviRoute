@@ -1,0 +1,32 @@
+\begin{figure*}[t]
+\centering
+\definecolor{ink}{RGB}{26,70,95}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,
+  every node/.style={inner sep=0pt,outer sep=0pt},
+  openpoint/.style={draw=black!80,fill=white,line width=.7pt},
+  solidpoint/.style={draw=ink,fill=ink,line width=.7pt}]
+  \draw[openpoint] (92,110) circle (2.1pt);
+  \node[anchor=west] at (99,110) {Avoid losing answers ($K_{95}$)};
+  \draw[solidpoint] (249,110) circle (2.1pt);
+  \node[anchor=west] at (256,110) {Exceed the field loss bound ($K^+_{95}$)};
+  \foreach \y/\n in {0/20,16/40,32/80,48/160,64/320,80/640}{
+     \node[anchor=east] at (-5,\y) {\n};}
+  \node[anchor=east] at (-5,-11) {$\lambda$};
+  \node[anchor=east] at (-5,-23) {$K_\star$};
+  \node[anchor=east] at (-5,-34) {$K_{95}$};
+  \node[anchor=east,ink] at (-5,-45) {$K^+_{95}$};
+  \newcommand{\budgetaxes}[1]{
+    \node at (56,92) {#1};
+    \foreach \y in {0,16,32,48,64,80}{
+      \draw[black!25,line width=.35pt] (0,\y)--(112,\y);}
+    \foreach \x/\a/\b in {14/1/4,42/2/8,70/4/12,98/6/24}{
+      \node at (\x,-11) {$\a{\times}\b$};}
+    \draw[black!65,line width=.4pt] (0,-17)--(112,-17);}
+  \input{figures/budget-points}
+\end{tikzpicture}
+\caption{How many slots compensate for a narrower probe? Each column fixes a field budget (tables $\times$ columns per table).
+Dots show persistent 95\% thresholds in review slots on a logarithmic scale. The rows give exact counts, including the first
+strict crossing in expectation ($K_\star$). An empty set means that no quota suffices.}
+\Description{All four batches have nonloss thresholds at every cap. A strict advantage is impossible at one table and four columns. At two tables and eight columns only Spider admits a strict advantage. Both wider caps admit it in every batch.}
+\label{fig:budgets}
+\end{figure*}

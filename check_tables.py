@@ -116,24 +116,35 @@ def check(doc):
             + [r["gains"] + "/" + r["losses"], "{:+.2f}".format(float(r["pp"]))],
         )
     revision = ROOT / "studies/repair_e15/results"
+    analysis = ROOT / "studies/repair_e16/results"
+    endpoints = [
+        r for r in read("contrast", analysis) if r["wide"] == "6x24" and r["narrow"] == "1x4"
+    ]
+    fixed = read("incumbent", analysis)
+    frontier = read("caps", analysis)
+    assert (len(endpoints), len(fixed), len(frontier)) == (4, 18, 18)
     selections = read("selection", revision)
     sweep = read("caps", revision)
     groups = read("risk", revision)
     assert len(groups) == 6 and len(sweep) == 16 and len(selections) == 66
     for i, r in enumerate(groups):
 
-        def percent(key):
-            return f"{100 * float(r[key]):.2f}"
+        def same_group(d):
+            return (d["panel"], d["model"]) == (r["panel"], r["model"])
 
+        (wide,) = [d for d in frontier if same_group(d) and d["cap"] == "6x24"]
+        old = {d["old"]: d for d in fixed if same_group(d)}
+        keys = "e s a b Kstar K95"
+        assert cols(wide, keys) == cols(r, keys)
         match(
             "quota",
             i,
-            cols(r, "e s a b Kstar L_at_star")
-            + [percent("risk_at_star"), r["K95"], percent("risk_previous"), percent("risk_at_95")],
+            cols(r, "e s a b Kstar")
+            + [f"{100 * float(r['risk_at_star']):.2f}"]
+            + cols(wide, "K95 strict_over_U_95")
+            + cols(old["stop"], "K95 strict_over_U_95")
+            + cols(old["masked_pos"], "K95 strict_over_U_95"),
         )
-
-        def same_group(d):
-            return (d["panel"], d["model"]) == (r["panel"], r["model"])
 
         gain = {d["rule"]: float(d["gain"]) for d in selections if same_group(d)}
         assert len(gain) == 11
@@ -145,7 +156,14 @@ def check(doc):
         if i < 4:
             caps = [d for d in sweep if same_group(d)]
             assert [d["cap"] for d in caps] == ["1x4", "2x8", "4x12", "6x24"]
-            match("caps", i, [v for d in caps for v in cols(d, "D L U gap")])
+            (endpoint,) = [d for d in endpoints if same_group(d)]
+            delta, lower, upper = [float(v) for v in cols(endpoint, "delta_pp lo9875 hi9875")]
+            match(
+                "caps",
+                i,
+                [v for d in caps for v in cols(d, "D L U gap")]
+                + [f"{delta:.2f} [{lower:.2f},{upper:.2f}]"],
+            )
     for name, n in {
         "screen": 4,
         "margins": 4,
@@ -158,7 +176,7 @@ def check(doc):
         "caps": 4,
     }.items():
         assert len(table(doc, name)) == n, name
-    assert count == 372, count
+    assert count == 388, count
     print("Checked", count, "data cells including all quota thresholds and reference counts.")
 
 

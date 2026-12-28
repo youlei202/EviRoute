@@ -107,7 +107,7 @@ def check_frozen(folder=None):
         assert all(item[k] == int(row[k]) for k in ("n", "Q", "B", "C", "changed"))
     if folder is not None:
         save_outputs(report, folder)
-    print("Verified six policy CSVs and Figure 2 against the recorded histories.")
+    print("Verified six policy CSVs and the supplementary expectation curves against the recorded histories.")
 
 
 if __name__ == "__main__":

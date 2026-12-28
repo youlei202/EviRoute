@@ -32,7 +32,7 @@
   \node[ink] at (56,-65) {$L=35-1=34$};
   \node[ink] at (179,-65) {$U=2$};
 \end{tikzpicture}
-\caption{Two changes to review policies on 1,152 BIRD agreements with Qwen. (a) After two empty answers, review with examples ($Q$) beats the better of stopping ($I$) and masked review ($M$) on 35 requests and loses on one. (b) Where the selected fields differ, a policy can choose the candidate plan ($C$) on both wins and avoid its loss. Shading marks the counts in each bound.}
+\caption{BIRD with Qwen at $6{\times}24$. Shaded cells count (a) every gain and loss against the better old action and (b) each win a policy could lose by giving up draft-selected fields.}
 \Description{Each matrix crosses correctness under the original choice with correctness under question-based review. The gain guarantee counts both off-diagonal cells. The loss guarantee counts the cell where only the candidate plan is correct.}
 \label{fig:policy}
 \end{figure}

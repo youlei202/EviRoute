@@ -1,9 +1,11 @@
-"""Sharp finite-batch loss risk of the randomized priority rule.
+"""Sharp shortfall probabilities of the randomized priority rule.
 
 All arithmetic uses integers or exact fractions. The two sources of
 randomness are sampling empty histories or retaining old reviews, never
 a random label or a model draw. The threshold protects each quota
-separately, and includes ties in the nondegradation event.
+separately. A target of zero permits ties with the old schedule.
+A target of U + 1 tests strict advantage over the field loss bound
+when taking the worst case over all schedules.
 """
 
 from fractions import Fraction
@@ -18,35 +20,89 @@ def choices(n, limit):
     return values
 
 
-def at_most_e(positive, zero, negative, wins):
+def at_most_e(positive, zero, negative, wins, target=0):
     """All lower-tail probabilities in quadratic arithmetic work."""
     e = positive + zero + negative
     total, pos, neg, flat = [choices(x, e) for x in (e, positive, negative, zero)]
     # For K>wins the required score is constant. First count the failing
     # subsets of j nonzero terms, then fill out a K-subset with zeros.
-    bad = [sum(pos[i] * neg[j - i] for i in range(j + 1) if 2 * i - j < wins) for j in range(e + 1)]
+    bad = [
+        sum(pos[i] * neg[j - i] for i in range(j + 1) if 2 * i - j < wins + target)
+        for j in range(e + 1)
+    ]
+    # Through K=wins, the incumbent can earn K. Even an all-positive
+    # draw falls short when the change must gain at least one answer.
     return [
         Fraction(
-            total[k] - pos[k] if k <= wins else sum(bad[j] * flat[k - j] for j in range(k + 1)),
+            total[k] - (pos[k] if target == 0 else 0)
+            if k <= wins
+            else sum(bad[j] * flat[k - j] for j in range(k + 1)),
             total[k],
         )
         for k in range(e + 1)
     ]
 
 
-class Risk:
-    """Worst probability that T_K loses to a precommitted I/M schedule."""
+def _below(plus, zero, minus, draw, cutoff):
+    """Probability that a uniform subset of signed unit gains sums below cutoff."""
+    if min(draw, plus) - max(0, draw - plus - zero) < cutoff:
+        return Fraction(1)
+    if max(0, draw - minus - zero) - min(draw, minus) >= cutoff:
+        return Fraction(0)
+    pos, flat, neg = (choices(size, draw) for size in (plus, zero, minus))
+    count = sum(
+        neg[j]
+        * sum(
+            pos[i] * flat[draw - j - i]
+            for i in range(max(0, draw - zero - j), min(plus, draw - j, cutoff + j - 1) + 1)
+        )
+        for j in range(max(0, draw - plus - zero), min(minus, draw) + 1)
+    )
+    return Fraction(count, choices(plus + zero + minus, draw)[draw])
 
-    def __init__(self, budget, negative):
+
+def fixed_risk(effects, k, inside, outside, *, target=0):
+    """Exact probability of a gain below target for one feasible I/M schedule.
+
+    effects counts Q-I gains (+1, 0, -1) on all empty agreements. inside
+    sums M-I on the incumbent's selected empty agreements. outside counts
+    M-I gains (+1, 0, -1) on the other selected calls. To test strict
+    advantage use target=min(k, U)+1 for a specified schedule.
+    """
+    positive, zero, negative = effects
+    wins, ties, losses = outside
+    e, m = positive + zero + negative, wins + ties + losses
+    if not isinstance(target, int) or target < 0:
+        raise ValueError("target must be a nonnegative integer")
+    # A Q rescue certifies I was wrong, and a Q loss certifies I was right.
+    # This bounds the old schedule's possible losses and wins on E.
+    if min(positive, zero, negative, wins, ties, losses) < 0 or not (
+        -min(e - positive, k - m) <= inside <= min(e - negative, k - m)
+    ):
+        raise ValueError("infeasible counts or schedule")
+    if k <= e:
+        return _below(positive, zero, negative, k, target + inside + wins - losses)
+    # With all empty agreements covered, only dropped outside gains
+    # are random. Negate them to use the same lower tail.
+    return _below(losses, ties, wins, max(0, m - (k - e)), target + inside - (positive - negative))
+
+
+class Risk:
+    """Worst probability of gaining fewer than target hits over any I/M schedule."""
+
+    def __init__(self, budget, negative, *, target=0):
+        if not isinstance(target, int) or target < 0:
+            raise ValueError("target must be a nonnegative integer")
+        self.target = target
         self.batch = x = budget
         self.n, self.e, self.a, self.b = x.n, x.e, x.g_empty, x.g_other
         self.r = x.n - x.e - x.loss_other
-        self.need = x.s - self.a + 1
+        self.need = x.s - self.a - target + 1
         self.horizon = h = x.e - self.a
         pos = x.s + negative
         zero = x.e - pos - negative
         assert min(pos, zero, negative, self.a, self.b, x.loss_other, h, self.r - self.b) >= 0
-        self.early = at_most_e(pos, zero, negative, self.a + self.b)
+        self.early = at_most_e(pos, zero, negative, self.a + self.b, target)
         self.tails = []
         # tails[d][u] counts d-subsets of the r nonnegative outside
         # gains whose sum is at least u. An extra entry is always zero.
@@ -59,7 +115,7 @@ class Risk:
                 self.tails.append(row)
 
     def loss(self, k):
-        """One exact quota query after preprocessing."""
+        """Maximum probability of a shortfall at quota k after preprocessing."""
         if not 0 <= k <= self.n:
             raise ValueError("quota out of range")
         if k <= self.e:
@@ -118,10 +174,10 @@ class Risk:
 
 
 def joint_quota(budget, negative, upper, limit=Fraction(1, 20)):
-    """Minimal positive persistent quota meeting both criteria, or None.
+    """First persistent quota meeting expectation and nondegradation criteria.
 
-    This is an offline calculation on a scored panel. A scalar quota
-    fraction does not carry its guarantees to another panel.
+    For high-probability strict advantage, use
+    Risk(budget, negative, target=upper+1).threshold(limit).
     """
     crossing = next((k for k, lo, hi in budget.scan(upper) if lo > hi), None)
     safe = Risk(budget, negative).threshold(limit)

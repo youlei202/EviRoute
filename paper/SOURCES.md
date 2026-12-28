@@ -43,6 +43,11 @@ compare the reported values to the verified CSVs.
 4. [E15](../studies/repair_e15/README.md) freezes the primary comparison
    on previously reserved databases. It adds field budgets, allocation
    comparisons, [single-batch risk](../theory/risk.py) and timing checks.
+5. [E16](../studies/repair_e16/README.md) revisits those fixed records
+   after seeing the replication results. It evaluates a strict target
+   across field budgets, fits a masked-review scheduler and compares
+   quota fractions on reserved BIRD. The [renderer](budget_figures.py)
+   checks Figures 1 and 3 against the regenerated results.
 
 ## Environment and archive boundary
 
