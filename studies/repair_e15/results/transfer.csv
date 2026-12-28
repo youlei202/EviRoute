@@ -1,0 +1,5 @@
+panel,model,target,original_K,original_N,K,N,L_K,U_K,strict_crossing,loss_probability
+reserved,32B,expected,83,1152,77,1060,-17/10,7,0,0.6966906
+reserved,32B,safe,83,1152,77,1060,-17/10,7,0,0.6966906
+reserved,Gemma31B,expected,73,1239,51,864,-686/59,0,0,1.0
+reserved,Gemma31B,safe,77,1239,54,864,-650/59,0,0,1.0

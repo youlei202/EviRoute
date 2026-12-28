@@ -1,0 +1,5 @@
+panel,model,e,N,on_empty,all
+bird,32B,97,1152,42,80
+bird,Gemma31B,70,1239,35,53
+spider,32B,125,1406,59,54
+spider,Gemma31B,73,924,33,7

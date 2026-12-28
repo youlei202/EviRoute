@@ -1,0 +1,5 @@
+panel,model,gap,retained_n,retained_gap,min_changes_lower_bound,drop_order_gap
+bird,32B,32,1141,32,16,7
+bird,Gemma31B,21,1233,21,11,12
+spider,32B,35,1393,34,10,14
+spider,Gemma31B,24,914,25,6,14

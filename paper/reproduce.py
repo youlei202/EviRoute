@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the SQL review policies, ten tables and five figures offline."""
+"""Reproduce the SQL review policies, nine tables and five figures offline."""
 
 import argparse
 import csv
@@ -44,6 +44,8 @@ def verify_policies(folder):
     assert costs.splitlines() == (root / "policy_costs.csv").read_text().splitlines()
     (folder / "policy_costs.csv").write_text(costs, newline="\n")
     verify_policy_figure(csv.DictReader(costs.splitlines()))
+    run("theory/test_risk.py")
+    run("studies/repair_e15/verify.py", "--output", folder.resolve() / "revision")
     run("check_tables.py")
 
 
@@ -104,20 +106,22 @@ def reproduce(folder):
         score.save(folder / (name + ".csv"), rows)
     verify_files(folder, HERE / "results")
     verify_policies(folder)
-    print("Verified 10 tables and 5 figures, including 25 paired comparisons in Figures 3–5.")
-    print("Agreement bounds in correct answers, first strict crossing in reviews")
-    with (folder / "theory/agreement.csv").open() as a, (folder / "theory/quotas.csv").open() as q:
-        for r, quota in zip(csv.DictReader(a), csv.DictReader(q), strict=True):
+    print("Verified 9 tables and 5 figures, including 25 paired comparisons in Figures 3–5.")
+    print("Sharp bounds in correct answers. Quotas count reviews on a fixed batch.")
+    with (folder / "revision/margin.csv").open() as a, (folder / "revision/risk.csv").open() as q:
+        primary = (r for r in csv.DictReader(a) if r["scenario"] == "standard")
+        for r, quota in zip(primary, csv.DictReader(q), strict=True):
             assert (r["panel"], r["model"]) == (quota["panel"], quota["model"])
             print(
-                f"{r['panel']:6} {r['model']:9} N={r['n']:>4}   "
-                f"L={r['L']}   U={r['U']}   K*={quota['threshold']}"
+                f"{r['panel']:8} {r['model']:9} N={r['N']:>4}   "
+                f"L={r['L']}   U={r['U']}   K*={quota['Kstar']}   "
+                f"K95={quota['K95']}   joint={quota['joint']}"
             )
     with (folder / "theory/audit.csv").open() as f:
         groups = list(csv.DictReader(f))
     lookups = sum(int(r["required_groups"]) for r in groups)
     total = sum(int(r["groups"]) for r in groups)
-    print(f"Reference lookups for the four margins: {lookups:,} of {total:,}")
+    print(f"Reference lookups for the four discovery margins: {lookups:,} of {total:,}")
     print("Full workload with safeguards. C minus Q, adjusted 98.75% intervals")
     for r in files["table5_samplers"]:
         print(

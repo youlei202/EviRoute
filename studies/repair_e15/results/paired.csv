@@ -1,0 +1,7 @@
+panel,model,E_minus_forest,lo95_pp,hi95_pp,Q_minus_M_lo95_pp,Q_minus_M_hi95_pp
+bird,32B,3.0,0.0,0.564,1.3861,4.6327
+bird,Gemma31B,1.0,0.0,0.2817,0.7647,2.8504
+spider,32B,4.0,0.0,0.7118,0.9531,4.2035
+spider,Gemma31B,2.0,-0.3058,0.9751,0.9248,4.3527
+reserved,32B,0.0,0.0,0.0,0.382,6.2215
+reserved,Gemma31B,-1.0,-0.3803,0.0,0.5882,2.1865

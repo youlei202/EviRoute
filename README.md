@@ -2,43 +2,61 @@
 
 ## When Should a Data Agent Investigate Further? Policy Improvements under a SQL Review Budget
 
-Two SQL drafts can agree because both missed the same stored value. If only
-some requests can be reviewed, which answers should a data agent reopen?
-We study a policy that gives empty agreements priority and a second rule
-that limits when the drafts can change the fields sampled from the database.
+Two SQL drafts can agree on the wrong answer. Which agreements should a
+data agent reopen, and how many reviews can it afford to displace?
+We analyze two changes to an existing policy. One prioritizes agreements
+on zero rows for review with database examples. The other restricts when
+the SQL drafts can change the fields sampled for review.
 
-Run the complete offline reproduction from the repository root with Python
-3.12 and its standard library.
+Run the offline reproduction from the repository root with Python 3.12
+and its standard library.
 
 ```bash
 python3 -B paper/reproduce.py
+python3 -B paper/test_evidence.py
 ```
 
-The command checks the input hashes, recomputes all ten tables and the
-values plotted in five figures, and verifies all 4,725 quota points. The
-records cover 4,195 requests across 95 BIRD and Spider databases. Of the
-8,390 request and model pairs, 4,721 have two successful drafts with equal
-output widths and identical bags of typed rows. The analysis replays these
-recorded decisions without model calls or new SQL executions.
+The first command verifies the input manifests, reconstructs the nine
+tables and five figures, and tests both quota algorithms. The package
+contains recorded model decisions and probe measurements. The offline
+checks use no network, SQL executions, training jobs or model calls.
 
-| Workload | Model | Agreements | Minimum gain L | Maximum loss U | First quota K∗ |
-| --- | --- | ---: | ---: | ---: | ---: |
-| BIRD | Qwen3-32B | 1,152 | 34 | 2 | 83 |
-| BIRD | Gemma 4 31B IT | 1,239 | 21 | 0 | 73 |
-| Spider | Qwen3-32B | 1,406 | 35 | 0 | 81 |
-| Spider | Gemma 4 31B IT | 924 | 24 | 0 | 21 |
+## Results
 
-Under the four-statement cap, **L** counts the minimum additional correct
-answers from showing examples on empty agreements over any policy that
-stops or reviews without seeing new observations. **U** counts the most
-correct answers a policy can lose when draft SQL can reorder fields but
-cannot change the set selected from the request and schema. With a batch
-limit, **K∗** is the first review quota where the minimum expected gain
-exceeds the maximum loss. This inequality holds at every larger quota.
+The discovery set has 4,195 requests on 95 BIRD and Spider databases.
+The [frozen replication](studies/repair_e15/PLAN.md) adds all 1,829
+requests from 14 previously reserved BIRD databases. Both models attempt
+each request. Eligibility requires two distinct drafts returning equal
+widths and identical typed bags of rows.
 
-- [Policy rules and quota scan](theory/transfer.py) · [Algorithm guide](theory/README.md)
-- [Reproduction and paper index](paper/README.md) · [Input format](paper/DATA.md)
-- [Bounds and exact quotas](theory/results) · [SQL and token costs](policy_costs.csv)
+| Panel | Model | Agreements | Minimum gain L | Maximum loss U | First strict crossing K∗ | First persistent K95 | Both |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BIRD | Qwen3-32B | 1,152 | 34 | 2 | 83 | 83 | 83 |
+| BIRD | Gemma 4 31B IT | 1,239 | 21 | 0 | 73 | 77 | 77 |
+| Spider | Qwen3-32B | 1,406 | 35 | 0 | 81 | 90 | 90 |
+| Spider | Gemma 4 31B IT | 924 | 24 | 0 | 21 | 30 | 30 |
+| Reserved BIRD | Qwen3-32B | 1,060 | 27 | 7 | 102 | 90 | 102 |
+| Reserved BIRD | Gemma 4 31B IT | 864 | 12 | 0 | 109 | 145 | 145 |
+
+**L** is the least gain from providing examples on empty agreements
+over any policy that stops or reviews without new observations.
+**U** is the most a policy can lose when the drafts can reorder the
+same sampled fields but cannot change the field set. Under a shared
+review limit, **K∗** is the first quota where the minimum expected
+gain exceeds the maximum loss. **K95** bounds the worst probability of
+losing to the original schedule by 5% at that quota and every larger
+quota. Only review allocation is random. Both numbers use scored histories.
+
+With a fixed reviewer, 365 reviews of empty agreements recover 155 of the
+176 net additional correct answers from reviewing all 4,721 discovery
+agreements. A learned selector recovers 145. The selectors recover 51
+and 52, respectively, in the replication. The two original BIRD quota
+fractions fail both transfer tests. Restricting the probe to one table
+and four columns makes L − U negative in every discovery group.
+
+- [Algorithm guide](theory/README.md) · [Expected gain](theory/transfer.py) · [Exact loss probability](theory/risk.py)
+- [Paper index](paper/README.md) · [Record format](paper/DATA.md)
+- [Replication and stress tests](studies/repair_e15/README.md) · [Results](studies/repair_e15/results)
 
 The remaining sections describe the earlier routing experiments.
 

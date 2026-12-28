@@ -13,14 +13,16 @@ python3 -B paper/test_evidence.py
 ```
 
 The first command verifies [input hashes](inputs.sha256), rebuilds the
-comparison and policy results, and checks 312 data cells in the ten
+comparison and policy results, and checks 372 data cells in the nine
 [table bodies](table_rows.tex) plus the numbers in all five [figures](figures).
 It also checks the quota algorithm against exhaustive schedules and every
-point on the recorded curves. The second runs unit tests for agreement,
+point on the recorded discovery curves. It rebuilds the held-out results,
+checks the loss probability at 79,365 small quotas and validates the field
+budget comparisons. The second runs unit tests for agreement,
 scoring and prompt reuse.
 
 To keep the regenerated CSVs, choose a new directory. It will contain the
-original comparison files, `policy_costs.csv` and a `theory/` subdirectory.
+original comparison files, `policy_costs.csv` and the `theory/` and `revision/` subdirectories.
 
 ```bash
 python3 -B paper/reproduce.py --output reproduced
@@ -57,20 +59,22 @@ for the two policy changes and their distinct comparison classes.
 
 Filenames retain the numbering from the component studies. Use this index
 for the current manuscript. The [comparison code](tables.py) and [policy
-code](../theory/transfer.py) use the same four [input files](data).
+code](../theory/transfer.py) use the same four discovery [input files](data).
+The [replication](../studies/repair_e15/README.md) adds the reserved
+workload, field budgets, learned scores, timings and reference checks.
 
 | Item | Quantity | Recomputed data |
 | --- | --- | --- |
 | Table 1 | Agreement screening | [Eligibility](results/table2_eligibility.csv) |
 | Table 2 | Sharp bounds and margin sensitivity | [Agreement](../theory/results/agreement.csv) · [Sensitivity](../theory/results/sensitivity.csv) · [Win and loss counts](../policy_costs.csv) |
-| Table 3 | Review quotas and first strict crossing | [Quotas](../theory/results/quotas.csv) |
-| Table 4 | Accuracy, SQL and token costs per agreement | [Costs](../policy_costs.csv) |
+| Table 3 | Expected gain and worst loss probability | [Quotas](../studies/repair_e15/results/risk.csv) · [Transfer](../studies/repair_e15/results/transfer.csv) |
+| Table 4 | Equal quotas and fixed reviewer inputs | [Allocation](../studies/repair_e15/results/selection.csv) · [Paired intervals](../studies/repair_e15/results/paired.csv) |
 | Table 5 | Shared reference lookups | [Audit](../theory/results/audit.csv) |
 | Table 6 | Shared errors and recoveries | [Errors](results/table4_shared_errors.csv) |
 | Table 7 | Actions on the same histories | [Comparisons](results/table3_agreement.csv) · [F](../theory/results/agreement.csv) |
 | Table 8 | Two wordings of the rentals request | [Rentals](results/table1_rentals.csv) |
-| Table 9 | Field restrictions on all requests | [Planners](results/table5_samplers.csv) · [Restrictions](../theory/results/guarded.csv) |
-| Table 10 | Selective display | [Displays](results/table6_displays.csv) |
+| Table 9 | Four field budgets | [Budgets](../studies/repair_e15/results/caps.csv) · [Large schemas](../studies/repair_e15/results/large.csv) |
+| Supplement | Probe costs, reference checks and empty answers | [Probes](../studies/repair_e15/results/probe.csv) · [Lookups](../studies/repair_e15/results/reference.csv) · [Mixture](../studies/repair_e15/results/mixture.csv) |
 | Figure 1 | BIRD with Qwen, two correctness matrices | [Counts](../policy_costs.csv) · [TikZ](figures/policy.tex) |
 | Figure 2 | Quota curves through 20% of each group | [All quotas](../theory/results/curve.csv) · [Coordinates](figures/quota-points.tex) · [TikZ](figures/quotas.tex) |
 | Figure 3 | Nonempty agreements | [Comparisons](results/figure2_nonempty.csv) · [TikZ](figures/nonempty.tex) |

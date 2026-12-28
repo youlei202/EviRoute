@@ -1,0 +1,21 @@
+panel,group,concern
+bird,2024,Reference exceeds the row cap. The weather join uses postal code without a trip date match.
+bird,408,Context calls for minimum MPG. SQL sorts by descending MPG.
+bird,1024,The requested fraud category and the literal in the crime filter differ.
+bird,915,The context specifies 30 as denominator for a range spanning 31 calendar years inclusively.
+bird,925,The requested role is referee. The SQL filters Builder.
+bird,1121,SQL includes a store ID in addition to the requested address and rate.
+bird,368,A fixed game count stands in for a maximum.
+bird,1884,The numeric suffix in the requested character name is absent from the SQL literal.
+bird,257,SQL adds a year restriction and selects winners among games played.
+bird,556,The supplied positive flag is tested in a relation named no_payment_due.
+bird,451,The context specifies aggregation. The SQL tests individual sales records.
+spider,698,The reference puts the last name before the first name.
+spider,866,The request can mean a product identity. The reference returns a price.
+spider,411,Owner literal differs in case and spacing from the question.
+spider,218,The platform join lacks a linking predicate and the empty result depends on case.
+spider,222,Equality on a lower-case literal is sensitive to case.
+spider,1025,The lower-case name yields an empty bag under default string comparison.
+spider,785,LIKE checks a suffix for a request phrased as substring containment.
+spider,729,The second wording requests height before ID. The shared SQL returns ID first.
+spider,1041,One wording requires both conditions. The shared SQL uses OR.

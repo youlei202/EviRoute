@@ -96,3 +96,42 @@ plot, 11,298 exhaustive schedule cases and 1,764 paired support cases.
 The second compares the scan with direct maximization on small count
 tables and checks the first strict crossing and its persistence on
 all four recorded curves. The third exports a new directory of CSVs.
+
+## Single-batch loss probability
+
+[Risk](risk.py) takes the same budget counts and the number of cases
+where Q spoils an initially correct empty result. It computes the largest
+probability of a strict loss against any feasible I/M schedule selected
+before the allocation draw. The threshold is inclusive and must hold
+separately at every larger quota. It returns `None` if no quota qualifies.
+
+```python
+from theory.risk import Risk, joint_quota
+from theory.transfer import Budget
+
+# Discovery BIRD with Gemma, from results/quotas.csv. No correct empty spoils.
+batch = Budget(1239, 70, 32, 11, 22, 33)
+r = Risk(batch, negative=0)
+assert round(100 * float(r.loss(73)), 2) == 26.12
+assert r.threshold() == 77
+assert joint_quota(batch, negative=0, upper=0) == 77
+```
+
+The [evaluation](../studies/repair_e15/evaluate.py) builds the budget
+from the paired I, M and Q scores. It computes K∗, K95 and the smallest
+quota that meets both criteria. Sampling targets the empty agreements
+first, then keeps a uniform subset of the original nonempty reviews.
+No new model or question is sampled in the probability calculation.
+
+`protected_plan` checks if the quota covers every empty agreement and
+every planned nonempty review. It keeps the old schedule if those calls
+would exceed the quota. A blanket guarantee of no losses still requires
+L ≥ 0 for the target batch.
+
+```bash
+python3 -B theory/test_risk.py
+```
+
+The test enumerates small schedules, retained subsets and four tolerances.
+It checks all 79,365 individual quota risks, plus joint thresholds and
+the fallback rule on smaller instances.

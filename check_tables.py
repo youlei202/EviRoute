@@ -31,12 +31,6 @@ def table(doc, label):
     return [[fix(k) for k in r.split("&")] for r in t.split("\\\\") if r.strip()]
 
 
-def interval(r):
-    return (
-        "{:+.2f}[{:.2f},{:.2f}]".format(*tuple(float(r[k]) for k in ("pp", "lower", "upper")))
-    ).replace("-0.00", "0.00")
-
-
 def cols(r, keys):
     return [r[k] for k in keys.split()]
 
@@ -48,7 +42,7 @@ def check(doc):
         nonlocal count
         row = table(doc, name)[i]
         if start == 2:
-            expected = ["BIRD", "", "Spider", ""][i], ["Qwen", "Gemma"][i % 2]
+            expected = ["BIRD", "", "Spider", "", "Reserved", ""][i], ["Qwen", "Gemma"][i % 2]
             assert tuple(row[:2]) == expected, (name, i, row[:2])
         if start == 1:
             assert row[0] == ["BIRD", "Spider", "Total"][i], (name, i, row[0])
@@ -102,13 +96,6 @@ def check(doc):
                 "{:.2f}".format(float(s["unique_ref_weight_pp"])),
             ],
         )
-        q = one("quotas", theory)
-        match(
-            "quota",
-            i,
-            cols(q, "e s g_empty g_other at_empty threshold")
-            + ["{:.2f}".format(float(q["threshold_pct"]))],
-        )
         r = one("table3_agreement")
         match(
             "continuations",
@@ -128,31 +115,50 @@ def check(doc):
             cols(r, "wrong shared before after")
             + [r["gains"] + "/" + r["losses"], "{:+.2f}".format(float(r["pp"]))],
         )
-        r = one("table5_samplers")
-        f = one("guarded", theory)
+    revision = ROOT / "studies/repair_e15/results"
+    selections = read("selection", revision)
+    sweep = read("caps", revision)
+    groups = read("risk", revision)
+    assert len(groups) == 6 and len(sweep) == 16 and len(selections) == 66
+    for i, r in enumerate(groups):
+
+        def percent(key):
+            return f"{100 * float(r[key]):.2f}"
+
         match(
-            "bound",
+            "quota",
             i,
-            cols(r, "n Q B C")
-            + [f["F"], interval(r), r["changed"], f["U"], r["D"]]
-            + [
-                "{:.2f}".format(float(r["bound_pp"])),
-                r["set_gain"] + "/" + r["set_loss"],
-                r["order_gain"] + "/" + r["order_loss"],
-            ],
+            cols(r, "e s a b Kstar L_at_star")
+            + [percent("risk_at_star"), r["K95"], percent("risk_previous"), percent("risk_at_95")],
         )
-        match(
-            "selective", i, [interval(one("table6_displays", base=a)) for a in ("safe_C", "joint")]
-        )
-        policies = ["I", "T(I)", "M", "Q", "F", "C"]
-        match(
-            "cost",
-            i,
-            [cost(k)["hits"] for k in ("T(I)", "C")]
-            + [cost(k)["mean_sql"] for k in policies[1:]]
-            + [cost(k)["mean_tokens"] for k in policies],
-        )
-    assert count == 312, count
+
+        def same_group(d):
+            return (d["panel"], d["model"]) == (r["panel"], r["model"])
+
+        gain = {d["rule"]: float(d["gain"]) for d in selections if same_group(d)}
+        assert len(gain) == 11
+        vals = [f"{gain['uniform']:.2f}"]
+        for rule in ("length", "distance", "forest", "E", "M", "F", "C", "joint", "all"):
+            v = gain[rule]
+            vals.append(str(int(v)) if v.is_integer() else f"{v:.2f}")
+        match("selection", i, cols(r, "N e") + vals)
+        if i < 4:
+            caps = [d for d in sweep if same_group(d)]
+            assert [d["cap"] for d in caps] == ["1x4", "2x8", "4x12", "6x24"]
+            match("caps", i, [v for d in caps for v in cols(d, "D L U gap")])
+    for name, n in {
+        "screen": 4,
+        "margins": 4,
+        "quota": 6,
+        "selection": 6,
+        "audit": 3,
+        "shared": 4,
+        "continuations": 4,
+        "rentals": 2,
+        "caps": 4,
+    }.items():
+        assert len(table(doc, name)) == n, name
+    assert count == 372, count
     print("Checked", count, "data cells including all quota thresholds and reference counts.")
 
 

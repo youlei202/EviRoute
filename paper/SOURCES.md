@@ -40,10 +40,13 @@ compare the reported values to the verified CSVs.
    previously unseen proposals. [Replay](../studies/repair_e14/replay.py)
    checks them again. [The seal](../studies/repair_e14/seal.py)
    fixes predictions before evaluation.
+4. [E15](../studies/repair_e15/README.md) freezes the primary comparison
+   on previously reserved databases. It adds field budgets, allocation
+   comparisons, [single-batch risk](../theory/risk.py) and timing checks.
 
 ## Environment and archive boundary
 
-The study runs used Python 3.12, SQLite 3.46.1 and SQLGlot 30.41.0.
+The original discovery runs used Python 3.12, SQLite 3.46.1 and SQLGlot 30.41.0.
 The [inference environment](../studies/repair_e11c/generation/environment.txt),
 [Qwen weight checksums](../studies/repair_e13/qwen_weights.sha256),
 [Gemma revision](../studies/repair_e13/model.json) and
@@ -52,7 +55,9 @@ describe the original B200 setup. The workload consists of the filtered
 BIRD training sample and Spider 1.0 public test split. Panel manifests list
 the [BIRD](../studies/repair_e13/bird/manifest.json) and
 [Spider](../studies/repair_e13/spider/manifest.json) snapshot identifiers.
-BIRD's 14 reserved databases are excluded.
+Discovery excludes all 14 reserved BIRD databases. E15 uses them for
+replication. Its [manifest](../studies/repair_e15/data/reserved_manifest.json)
+records their snapshots and all 1,829 source indices.
 
 The original study scripts for inference, archival checks and packaging
 operate on a full run directory. The portable checkout omits the private

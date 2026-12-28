@@ -1,0 +1,13 @@
+panel,model,old,ref_nonempty,ref_empty,net_nonempty,harm_empty,breakeven
+bird,32B,I,94,0,39,0,
+bird,32B,bestIM,94,0,34,0,
+bird,Gemma31B,I,68,0,32,0,
+bird,Gemma31B,bestIM,68,0,21,0,
+spider,32B,I,96,29,58,2,0.8975454
+spider,32B,bestIM,96,29,37,2,0.8482213
+spider,Gemma31B,I,47,26,30,2,0.8924485
+spider,Gemma31B,bestIM,47,26,26,2,0.8779221
+reserved,32B,I,109,0,39,0,
+reserved,32B,bestIM,109,0,27,0,
+reserved,Gemma31B,I,58,0,12,0,
+reserved,Gemma31B,bestIM,58,0,12,0,

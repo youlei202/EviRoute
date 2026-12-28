@@ -1,0 +1,7 @@
+panel,model,requests,pair,both,N,dbs,e,unverifiable,legit
+bird,32B,2048,1597,1356,1152,54,97,7,0
+bird,Gemma31B,2048,1488,1424,1239,55,70,11,0
+spider,32B,2147,1678,1625,1406,40,125,0,29
+spider,Gemma31B,2147,1098,1083,924,40,73,0,26
+reserved,32B,1829,1526,1300,1060,14,110,3,0
+reserved,Gemma31B,1829,1080,1035,864,14,59,3,0
