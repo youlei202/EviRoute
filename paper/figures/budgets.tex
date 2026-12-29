@@ -2,31 +2,40 @@
 \centering
 \definecolor{ink}{RGB}{26,70,95}
 \begin{tikzpicture}[x=1pt,y=1pt,font=\small,
-  every node/.style={inner sep=0pt,outer sep=0pt},
-  openpoint/.style={draw=black!80,fill=white,line width=.7pt},
-  solidpoint/.style={draw=ink,fill=ink,line width=.7pt}]
-  \draw[openpoint] (92,110) circle (2.1pt);
-  \node[anchor=west] at (99,110) {Avoid losing answers ($K_{95}$)};
-  \draw[solidpoint] (249,110) circle (2.1pt);
-  \node[anchor=west] at (256,110) {Exceed the field loss bound ($K^+_{95}$)};
-  \foreach \y/\n in {0/20,16/40,32/80,48/160,64/320,80/640}{
-     \node[anchor=east] at (-5,\y) {\n};}
+ every node/.style={inner sep=0pt,outer sep=0pt}]
+  \fill[ink] (22,98) rectangle (31,105);
+  \node[anchor=west] at (36,101.5) {Examples suffice ($K\le e$)};
+  \fill[ink!34] (169,98) rectangle (178,105);
+  \node[anchor=west] at (183,101.5) {Retaining old reviews is necessary ($K>e$)};
+  \draw[black!50,line width=.4pt] (367,98) rectangle (376,105);
+  \node[anchor=west] at (381,101.5) {No feasible quota};
+  \node at (-11,82) {$c$};
+  \foreach \y in {0,10,17,25,35}{\node[anchor=east] at (-5,2*\y) {\y};}
   \node[anchor=east] at (-5,-11) {$\lambda$};
-  \node[anchor=east] at (-5,-23) {$K_\star$};
-  \node[anchor=east] at (-5,-34) {$K_{95}$};
-  \node[anchor=east,ink] at (-5,-45) {$K^+_{95}$};
+  \node[anchor=east] at (-5,-23) {$c{=}1$};
+  \node[anchor=east,ink] at (-5,-34) {$c{=}17$};
+  \node[anchor=east] at (-5,-45) {$c{=}25$};
+  \node[anchor=east] at (-5,-56) {$c{=}30$};
+  \node[anchor=east] at (-5,-70) {$K_\star$};
+  \node[anchor=east] at (-5,-81) {$K_{95}$};
+  \node[anchor=east] at (-5,-92) {$K^+_{95}$};
   \newcommand{\budgetaxes}[1]{
-    \node at (56,92) {#1};
-    \foreach \y in {0,16,32,48,64,80}{
-      \draw[black!25,line width=.35pt] (0,\y)--(112,\y);}
+    \node at (56,82) {#1};
+    \foreach \y in {0,20,50,70}{
+      \draw[black!22,line width=.35pt] (0,\y)--(112,\y);}
     \foreach \x/\a/\b in {14/1/4,42/2/8,70/4/12,98/6/24}{
       \node at (\x,-11) {$\a{\times}\b$};}
-    \draw[black!65,line width=.4pt] (0,-17)--(112,-17);}
+    \foreach \y in {-17,-63}{\draw[black!65,line width=.4pt] (0,\y)--(112,\y);}}
+  \newcommand{\regimes}[3]{
+    \draw[black!50,fill=white,line width=.35pt] (#1-8,0) rectangle (#1+8,70);
+    \fill[ink!34] (#1-8,0) rectangle (#1+8,2*#3);
+    \ifnum#2>0 \fill[ink] (#1-8,0) rectangle (#1+8,2*#2);\fi}
   \input{figures/budget-points}
 \end{tikzpicture}
-\caption{How many slots compensate for a narrower probe? Each column fixes a field budget (tables $\times$ columns per table).
-Dots show persistent 95\% thresholds in review slots on a logarithmic scale. The rows give exact counts, including the first
-strict crossing in expectation ($K_\star$). An empty set means that no quota suffices.}
-\Description{All four batches have nonloss thresholds at every cap. A strict advantage is impossible at one table and four columns. At two tables and eight columns only Spider admits a strict advantage. Both wider caps admit it in every batch.}
+\caption{Which gains can more reviews guarantee? Each bar covers positive targets $c$ up to 35 at one field budget
+(tables $\times$ columns per table). Shading ends at $L$. The first four rows give the 95\% quota for a fixed gain, with $c=17$
+marked by the dashed line. The last three give the mean crossing, nonloss and strict field comparison.
+$\varnothing$ denotes infeasibility.}
+\Description{The two boundaries are L minus the number of profitable old reviews on nonempty requests, clipped at zero, and L. On Spider with Qwen, 17 hits need 121, 123 and 560 slots as probes narrow. No quota works at one table and four columns.}
 \label{fig:budgets}
 \end{figure*}

@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import combinations as choose, combinations_with_replacement as multi, product
 from math import comb
 
-from risk import Risk, fixed_risk, joint_quota, protected_plan
+from risk import Risk, fixed_risk, joint_quota, protected_plan, target_phase
 from transfer import Budget
 
 TOLERANCES = (0, Fraction(1, 20), Fraction(1, 2), 1)
@@ -51,6 +51,11 @@ def check_target(x, negative, target, expected):
         assert alg.threshold(alpha) == first
         if alpha < 1 and x.n:
             assert (first is not None) == (x.s - x.g_empty >= target)
+            if target:
+                phase = (
+                    "infeasible" if first is None else "examples" if first <= x.e else "retention"
+                )
+                assert target_phase(x, target) == phase
 
 
 def check(limit):
@@ -68,6 +73,8 @@ def check(limit):
                         for u in range(n + 1):
                             # The enumerator uses U_K+1, the algorithm the constant U+1.
                             expected = [r[min(k, u) + 1] for k, r in enumerate(all_risks)]
+                            # A fixed target c=u+1 has the same worst risk as min(k,u)+1.
+                            assert all(expected[k] == 1 for k in range(u + 1))
                             check_target(x, negative, u + 1, expected)
                             if x.s - a <= u:
                                 assert min(expected) >= Fraction(1, 2)

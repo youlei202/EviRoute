@@ -7,10 +7,11 @@ values? We give priority to requests where both results are empty. A field
 budget limits the tables and columns sampled per probe. A review quota
 limits the number of requests reopened in the batch.
 
-We count how many correct answers the change gains over a schedule that
-stops or reviews without seeing new observations. At each field budget we
-ask when this gain exceeds the most a policy could lose by restricting the
-drafts' choice of fields. Both policy changes must fit the same review quota.
+We hold the required gain in correct answers fixed across widths. Against
+an old schedule that always stops this fixes the absolute score. Against
+all schedules that stop or review without new observations we require
+the same gain relative to each. In either case we find the first quota
+that meets a 95% reliability target there and at each larger quota.
 
 ### Reproduce the results offline
 
@@ -32,6 +33,33 @@ of the allocation rule, the linear scan and the exact risk calculation.
 On Spider with Qwen3-32B, 125 of 1,406 agreements return no rows.
 A larger quota first permits more reviews with examples. Once all 125
 are covered, extra slots can retain earlier reviews on other requests.
+
+The [fixed-target sweep](studies/repair_e17/README.md) gives these
+quotas for a gain of at least c answers against every old schedule.
+
+| Tables × columns per table | c = 1 | c = 17 | c = 25 | c = 30 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 × 4 | 204 | None | None | None |
+| 2 × 8 | 115 | 560 | None | None |
+| 4 × 12 | 93 | 123 | 264 | 748 |
+| 6 × 24 | 92 | 121 | 231 | 560 |
+
+At 2 × 8, gains of up to seven can be guaranteed by showing examples
+alone. Gains of eight through 22 require capacity for old reviews.
+Above 22 no quota gives the uniform guarantee. At 560 slots the agent
+shows 125 sets of examples and can retain up to 435 old reviews.
+
+For a service that always stops, the starting score is 1,030. To reach
+1,067 correct answers, the widest probe needs 92 slots and 2 × 8 needs
+115. At 125 slots the two probes reach 1,086 and 1,073 respectively.
+Additional capacity leaves both scores unchanged.
+
+### How does access compare with the choice of fields?
+
+A separate comparison asks whether the gain from examples exceeds
+the largest loss from restricting the drafts' field choices. Its
+target U + 1 changes with width. In this example the strict quotas of
+92 and 560 correspond to different targets, one and 17 respectively.
 
 | Tables × columns per table | Minimum gain L | Maximum loss U | First mean crossing K∗ | Nonloss K95 | Strict K⁺95 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -85,6 +113,7 @@ examples. The learned scheduler above predicts the value of masked review.
 
 - [Study sources](paper/SOURCES.md) · [Record format](paper/DATA.md)
 - [Frozen replication and stress tests](studies/repair_e15/README.md)
+- [Common targets and absolute scores](studies/repair_e17/README.md) · [Results](studies/repair_e17/results)
 - [Two budgets and fixed schedules](studies/repair_e16/README.md) · [Results](studies/repair_e16/results)
 
 The remaining sections describe the earlier routing experiments.

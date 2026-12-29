@@ -46,7 +46,11 @@ compare the reported values to the verified CSVs.
 5. [E16](../studies/repair_e16/README.md) revisits those fixed records
    after seeing the replication results. It evaluates a strict target
    across field budgets, fits a masked-review scheduler and compares
-   quota fractions on reserved BIRD. The [renderer](budget_figures.py)
+   quota fractions on reserved BIRD.
+6. [E17](../studies/repair_e17/README.md) scans a common set of integer
+   targets on the four discovery batches, comparing gain guarantees over
+   all schedules and absolute scores against always stopping. It reuses
+   the existing records. The [renderer](budget_figures.py)
    checks Figures 1 and 3 against the regenerated results.
 
 ## Environment and archive boundary

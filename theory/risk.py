@@ -87,6 +87,22 @@ def fixed_risk(effects, k, inside, outside, *, target=0):
     return _below(losses, ties, wins, max(0, m - (k - e)), target + inside - (positive - negative))
 
 
+def target_phase(budget, target):
+    """Classify a positive uniform gain target for any persistent risk limit below one.
+
+    With e empty agreements, "examples" means K <= e suffices. "retention"
+    means that the guarantee needs space for old reviews after covering E.
+    """
+    if not isinstance(target, int) or target <= 0:
+        raise ValueError("expected a positive integer gain")
+    full = budget.s - budget.g_empty
+    if target > full:
+        return "infeasible"
+    if target > full - budget.g_other:
+        return "retention"
+    return "examples"
+
+
 class Risk:
     """Worst probability of gaining fewer than target hits over any I/M schedule."""
 

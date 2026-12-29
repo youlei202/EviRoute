@@ -1,29 +1,28 @@
 \begin{figure}[t]
 \centering
 \definecolor{ink}{RGB}{26,70,95}
-\begin{tikzpicture}[x=0.36pt,y=.75pt,font=\small,
+\begin{tikzpicture}[x=0.37pt,y=.73pt,font=\small,
   every node/.style={inner sep=1pt},
-  nonloss/.style={black!75,line width=.9pt,dash pattern=on 3pt off 1.7pt},
-  strict/.style={ink,line width=1.1pt}]
-  \draw[nonloss] (45,121)--(85,121);
-  \node[anchor=west] at (92,121) {No loss};
-  \draw[strict] (295,121)--(335,121);
-  \node[anchor=west] at (342,121) {Gain exceeds loss bound};
-  \foreach \y in {0,50,100}{
-    \draw[black!22,line width=.35pt] (40,\y)--(620,\y);
-    \node[anchor=east] at (34,\y) {\y\%};}
-  \draw[black!42,densely dotted] (40,95)--(620,95);
-  \foreach \x in {40,620}{\node at (\x,-10) {\x};}
-  \foreach \x in {112,282,560}{
+  wide/.style={black!80,line width=.9pt,dash pattern=on 3pt off 1.7pt},
+  narrow/.style={ink,line width=1.1pt}]
+  \draw[wide] (100,119)--(143,119);
+  \node[anchor=west] at (148,119) {$6$ tables, $24$ columns};
+  \draw[narrow] (373,119)--(416,119);
+  \node[anchor=west] at (421,119) {$2$ tables, $8$ columns};
+  \foreach \y in {0,50,95}{
+    \draw[black!30,line width=.35pt] (60,\y)--(620,\y);
+    \node[anchor=east] at (54,\y) {\y\%};}
+  \foreach \x in {60,620}{\node at (\x,-10) {\x};}
+  \foreach \x in {121,282,560}{
     \draw[black!40,line width=.35pt] (\x,0)--(\x,95);
     \node at (\x,-10) {\x};}
   \input{figures/success-points}
-  \node[anchor=west] at (125,82) {95.5\%};
+  \node[anchor=west] at (134,81) {95.6\%};
   \node[anchor=east,ink] at (275,42) {40.4\%};
   \node[anchor=west,ink] at (566,79) {95.0\%};
-  \node at (330,-26) {Review quota $K$};
+  \node at (340,-26) {Review quota $K$};
 \end{tikzpicture}
-\caption{Minimum success probability over old schedules on Spider with Qwen at $2{\times}8$. At 282 slots the worst mean gain first exceeds the loss bound, yet the chance of beating it can be just 40.4\%.}
-\Description{For quotas 40 to 620, the probability of avoiding a loss reaches 95 percent at 112 slots. The probability of strictly exceeding the field loss bound reaches 95 percent at 560.}
+\caption{Probability of gaining at least 17 correct answers on Spider with Qwen, minimized over old schedules. The two probes reach 95\% at 121 and 560 slots. Column limits apply per table.}
+\Description{For quotas 60 to 620, the wide probe crosses 95 percent at 121 slots. The narrow probe reaches only 40.4 percent at 282 slots and crosses 95 percent at 560. Both use the same gain target.}
 \label{fig:success}
 \end{figure}

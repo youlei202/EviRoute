@@ -18,12 +18,14 @@ comparison and policy results, and checks 388 data cells in the nine
 It also checks the quota algorithm against exhaustive schedules and every
 point on the recorded discovery curves. It rebuilds the held-out results,
 checks 79,365 regression risks and 652,795 strict comparisons on small
-batches, then scans the 18 combinations of workloads and field budgets.
+batches, then checks the 18 combinations of workloads and field budgets.
+For the 16 discovery settings it tests every target from 0 to 56 against
+both comparators.
 It checks both new figures against the [generated coordinates](budget_figures.py). The second runs unit tests for agreement,
 scoring and prompt reuse.
 
 To keep the regenerated CSVs, choose a new directory. It will contain the
-original comparison files, `policy_costs.csv` and the `theory/`, `revision/` and `two_budgets/` subdirectories.
+original comparison files, `policy_costs.csv` and the `theory/`, `revision/`, `two_budgets/` and `common_targets/` subdirectories.
 
 ```bash
 python3 -B paper/reproduce.py --output reproduced
@@ -34,16 +36,20 @@ checks the table data in its `sections/*.tex` files directly.
 
 ## Read the two budget figures
 
-[Figure 1](figures/success.tex) shows the minimum chance of success over
-all old schedules for Spider with Qwen at 2 × 8. Its horizontal window is
-40 to 620 slots. Subtract the failure percentages in [example.csv](../studies/repair_e16/results/example.csv)
-from 100. At 282 slots the mean comparison first holds, while the strict
-success probability can be just 40.44%.
+[Figure 1](figures/success.tex) holds the target at 17 extra hits on
+Spider with Qwen. The [curves](../studies/repair_e17/results/curves.csv)
+record success percentages at all quotas. The figure displays quotas 60
+through 620 for the 6 × 24 and 2 × 8 probes.
 
-[Figure 3](figures/budgets.tex) uses the [thresholds](../studies/repair_e16/results/caps.csv)
-from 16 discovery settings. The two reserved batches only have the original
-field budget. The [E16 guide](../studies/repair_e16/README.md) describes the
-post hoc analysis, including refitting the masked scheduler. Running
+[Figure 3](figures/budgets.tex) uses [fixed targets](../studies/repair_e17/results/targets.csv)
+and the [original comparisons](../studies/repair_e16/results/caps.csv).
+The bars distinguish gains attainable by giving examples, those that
+require retaining old calls and those no quota can guarantee. The first
+four rows hold c constant across widths. The bottom rows show the original
+mean crossing, nonloss and strict field comparisons. The two reserved
+batches only have the original field budget. The [E17 guide](../studies/repair_e17/README.md)
+explains the absolute-score comparison and the independent counting check.
+Running
 `python3.12 -BS paper/budget_figures.py` checks both sets of drawing coordinates.
 Use `--output` with a separate directory to export the two TeX data files.
 
@@ -91,9 +97,9 @@ workload, field budgets, learned scores, timings and reference checks.
 | Table 8 | Two wordings of the rentals request | [Rentals](results/table1_rentals.csv) |
 | Table 9 | Minimum reference lookups for the original margins | [Audit](../theory/results/audit.csv) |
 | Supplement | Probe costs, reference checks and empty answers | [Probes](../studies/repair_e15/results/probe.csv) · [Lookups](../studies/repair_e15/results/reference.csv) · [Mixture](../studies/repair_e15/results/mixture.csv) |
-| Figure 1 | Probability of nonloss and strict advantage | [All quotas](../studies/repair_e16/results/example.csv) · [TikZ](figures/success.tex) |
+| Figure 1 | Probability of gaining at least 17 answers | [All quotas](../studies/repair_e17/results/curves.csv) · [TikZ](figures/success.tex) |
 | Figure 2 | BIRD with Qwen, two correctness matrices | [Counts](../policy_costs.csv) · [TikZ](figures/policy.tex) |
-| Figure 3 | Three thresholds at four field budgets | [Thresholds](../studies/repair_e16/results/caps.csv) · [TikZ](figures/budgets.tex) |
+| Figure 3 | Two cutoffs and seven quotas per field budget | [Fixed targets](../studies/repair_e17/results/targets.csv) · [Other comparisons](../studies/repair_e16/results/caps.csv) · [TikZ](figures/budgets.tex) |
 | Figure 4 | Nonempty agreements | [Comparisons](results/figure2_nonempty.csv) · [TikZ](figures/nonempty.tex) |
 | Figure 5 | Spider with Gemma, paired changes | [Comparisons](results/figure1_paired.csv) · [TikZ](figures/paired.tex) |
 | Figure 6 | Examples and planning on the full workloads | [Comparisons](results/figure3_workloads.csv) · [TikZ](figures/workloads.tex) |

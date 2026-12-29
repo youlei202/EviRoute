@@ -77,5 +77,6 @@ four discovery inputs with reserved BIRD and narrower field plans.
 The [new score file](../studies/repair_e16/data/masked.jsonl.gz) stores
 only the panel, model, database, request ID and masked-review prediction.
 The [analysis guide](../studies/repair_e16/README.md) explains the
-training splits, the six output CSVs and the distinction between failure
-percentages in those files and success percentages in Figure 1.
+training splits and the six output CSVs. The [fixed-target analysis](../studies/repair_e17/README.md)
+uses the same histories and stores success percentages in both CSVs.
+The earlier E16 risk fields report failure probabilities.

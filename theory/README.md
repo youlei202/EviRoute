@@ -126,6 +126,23 @@ O(N + e² log(N + 1)) arithmetic operations including the initial scan.
   in **expectation**, K∗, when both exist. A batch can meet these two
   criteria well before reaching K⁺95.
 
+## Two cutoffs for a positive gain
+
+Corollary 1 gives a constant-time test once the batch counts are known.
+For c > 0, target_phase(batch, c) returns one of three values.
+
+| Value | Condition | Consequence |
+| --- | --- | --- |
+| examples | c ≤ L − b | The persistent quota is at most e. |
+| retention | L − b < c ≤ L | The quota must allow some old calls to survive. |
+| infeasible | c > L | At every quota some schedule limits the chance of success to at most half. |
+
+Here L = s − a, a and b count profitable old reviews inside and outside
+E. In the first case, reaching c over every old schedule takes exactly
+the quota for gaining c + a + b against immediate return. Against
+immediate return alone, the largest persistent gain is s.
+See the [fixed-target check](../studies/repair_e17/README.md).
+
 The Spider Qwen batch with two tables and eight columns per table has
 U = 16. At 282 slots the minimum expected gain exceeds 16, yet
 guaranteeing at least 17 extra hits with 95% probability takes 560 slots.

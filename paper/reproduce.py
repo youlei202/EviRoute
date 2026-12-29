@@ -48,7 +48,8 @@ def verify_policies(folder):
     run("theory/test_risk.py")
     run("studies/repair_e15/verify.py", "--output", folder.resolve() / "revision")
     run("studies/repair_e16/verify.py", "--output", folder.resolve() / "two_budgets")
-    budget_figures.check(folder / "two_budgets")
+    run("studies/repair_e17/verify.py", "--output", folder.resolve() / "common_targets")
+    budget_figures.check(folder / "two_budgets", folder / "common_targets")
     run("check_tables.py")
 
 
@@ -118,6 +119,14 @@ def reproduce(folder):
                 f"L={r['L']:>2}   U={r['U']:>2}   K*={r['Kstar'] or '-':>3}   "
                 f"K95={r['K95']:>3}   K+95={r['strict_over_U_95'] or '-':>3}"
             )
+    with (folder / "common_targets/targets.csv").open() as f:
+        print("Spider Qwen, fixed gain over all schedules or fixed absolute score over stopping")
+        for row in csv.DictReader(f):
+            if (row["panel"], row["model"], row["c"]) == ("spider", "32B", "17"):
+                print(
+                    f"{row['cap']:5}  gain 17: {row['K95_all'] or '-':>3}   "
+                    f"{row['absolute_target']} hits: {row['K95_stop']:>3}"
+                )
     with (folder / "theory/audit.csv").open() as f:
         groups = list(csv.DictReader(f))
     lookups = sum(int(r["required_groups"]) for r in groups)
