@@ -1,0 +1,39 @@
+\begingroup
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,inner sep=0pt,outer sep=0pt]
+\definecolor{fillneutral}{RGB}{210,228,229}
+\definecolor{nr}{RGB}{25,51,69}
+\definecolor{rl}{RGB}{152,172,180}
+\tikzset{hd/.style={anchor=west,font=\small\bfseries,text=nr},
+    labeltext/.style={font=\small,text=nr}}
+\node[hd] at (0,122) {(a)\quad Score preservation with $K=121$ review calls};
+\node[anchor=west,font=\footnotesize,text=black!70] at (0,109.5)
+    {Upgrade split: 70 empty (probed) $+$ 51 slots left (uniform sample)};
+\node[labeltext] at (18,95) {Old cap $B$};
+\node[labeltext] at (95,95) {Nonempty reviews};
+\node[labeltext] at (176,95) {Kept};
+\node[labeltext,anchor=east] at (238,95) {Pr(no loss)};
+\draw[rl,line width=.4pt] (0,88.5)--(238,88.5);
+\foreach \y/\cap/\last/\size/\prob/\ink in {77/70/37/59/97.46/teal,58/121/88/110/0.12/bronze}{
+   \node at (18,\y) {\cap};
+   \fill[navy] (40,\y-6.5) rectangle (62,\y+6.5);
+   \fill[fillneutral] (62,\y-6.5) rectangle ({62+\last},\y+6.5);
+   \node[text=white,font=\small\bfseries] at (51,\y) {22};
+   \node[text=nr] at ({62+.5*\last},\y) {\last};
+   \node at (176,\y) {51 of \size};
+   \node[anchor=east,font=\normalsize\bfseries,text=\ink] at (238,\y) {\prob\%};
+}
+\fill[navy] (35,37.8) rectangle +(7.5,7.5);
+\node[anchor=west] at (47,41.55) {Repairs an answer};
+\fill[fillneutral] (130,37.8) rectangle +(7.5,7.5);
+\node[anchor=west] at (142,41.55) {No score change};
+\draw[rl,line width=.4pt] (0,32)--(238,32);
+\node[hd] at (0,22.5) {(b)\quad Minimum $K$ for a 95\% chance of no loss};
+\node[anchor=west] at (0,6) {Fixed $B=70$:};
+\node[anchor=west,font=\normalsize\bfseries,text=navy] at (53,6) {121};
+\draw[rl,line width=.4pt] (79,1)--(79,11) (170,1)--(170,11);
+\node[anchor=west] at (88,6) {Equal $B=K$:};
+\node[anchor=west,font=\normalsize\bfseries,text=navy] at (142,6) {470};
+\node[anchor=west] at (179,6) {Ratio:};
+\node[anchor=east,font=\normalsize\bfseries,text=bronze] at (238,6) {3.88$\times$};
+\end{tikzpicture}
+\endgroup

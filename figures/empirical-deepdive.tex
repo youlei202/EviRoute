@@ -1,0 +1,89 @@
+\begingroup
+\input{figures/pool-points}
+\input{figures/robustness-points}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,inner sep=1pt]
+% All three panels use BIRD Gemma 1x4. Panel (a) is from pool_paths.csv.
+\begin{scope}[xshift=37pt]
+\node[anchor=west,font=\footnotesize\bfseries] at (-38,102) {(a) Quotas by admission rule};
+\fill[teal!85] (-28,88) rectangle ++(6,5);
+\node[anchor=west] at (-20,90.5) {Preserve};
+\fill[navy!90] (30,88) rectangle ++(6,5);
+\node[anchor=west] at (38,90.5) {Gain one};
+\foreach \v in {0,300,600}{
+  \draw[black!15,line width=.35pt] ({.122*\v},0)--++(0,79);
+  \draw[black!60] ({.122*\v},0)--++(0,-2.4);
+  \node[anchor=north] at ({.122*\v},-3) {\v};
+}
+\draw[black!60] (0,79)--(0,0)--(85,0);
+\foreach \y/\lbl/\qz/\qo in {66/Separate/41/46,40/Pooled/381/598,14/Cap only/470/627}{
+  \node[anchor=east] at (-2,\y) {\lbl};
+  \fill[teal!85] (0,\y+1) rectangle ({.122*\qz},\y+9);
+  \fill[navy!90] (0,\y-1) rectangle ({.122*\qo},\y-9);
+  \node[anchor=west,font=\scriptsize] at ({.122*\qz+1},\y+5) {\qz};
+  \node[anchor=west,font=\scriptsize] at ({.122*\qo+1},\y-5) {\qo};
+}
+\node at (41,-19) {Persistent quota $K$};
+\end{scope}
+% The two curves coincide at K=150. The shaded bands cover failing integers.
+\begin{scope}[xshift=171pt]
+\node[anchor=west,font=\footnotesize\bfseries] at (-18,102) {(b) Pool membership and success ($c=0$)};
+\draw[teal,line width=1.2pt] (2,90)--(14,90);
+\node[anchor=west] at (16,90) {Rebuilt at $K$};
+\draw[navy,line width=1.2pt,dashed] (78,90)--(90,90);
+\node[anchor=west] at (92,90) {Frozen at 150};
+\foreach \lo/\hi in {194/224,242/246,253/291,307/313,327/336,354/380}{
+  \fill[ampLo] ({.41*(\lo-70.5)},0) rectangle ({.41*(\hi-69.5)},79);
+}
+\foreach \v in {90,95,100}{
+  \draw[black!18,line width=.35pt] (0,{6.8*(\v-89)})--++(164,0);
+  \node[anchor=east] at (-1,{6.8*(\v-89)}) {\v\%};
+}
+\foreach \k in {70,150,200,300,381,470}{
+  \draw[black!60] ({.41*(\k-70)},0)--++(0,-2.4);
+  \node[anchor=north] at ({.41*(\k-70)},-3) {\k};
+}
+\draw[black!60] (0,79)--(0,0)--(164,0);
+\draw[bronze,densely dashed,line width=.7pt] (0,40.8)--(164,40.8);
+\draw[teal,line width=1.05pt,line join=round] \RebuiltPoolPath;
+\draw[navy,line width=1.1pt,dash pattern=on 3pt off 1.4pt] \FrozenPoolPath;
+\draw[teal!80!black,thin] (31.8,69.4)--(19,57);
+\draw[teal!80!black,thin] (52,16.5)--(36,21);
+\draw[teal!80!black,thin] (128.7,39.2)--(143,24);
+\node[text=teal!70!black] at (16,52) {99.46\%};
+\node[text=teal!70!black] at (21,22) {91.36\%};
+\node[text=teal!70!black] at (144,19) {$K=381$};
+\foreach \x/\y in {32.8/71.123,53.3/16.072,127.51/40.906}{
+  \filldraw[fill=teal,draw=white,line width=.55pt] (\x,\y) circle (2pt);
+}
+\node at (82,-19) {Budget per policy $B=K$};
+\end{scope}
+% Panel (c) reuses the 55 archived split coordinates on the same linear scale.
+\begin{scope}[xshift=365pt]
+\node[anchor=west,font=\footnotesize\bfseries] at (-11,102) {(c) Leave one database out ($c=0$)};
+\foreach \v in {0,300,600,900}{
+  \draw[black!15,line width=.35pt] ({.14*\v},0)--++(0,79);
+  \draw[black!60] ({.14*\v},0)--++(0,-2.4);
+  \node[anchor=north] at ({.14*\v},-3) {\v};
+}
+\draw[black!60] (0,79)--(0,0)--(126,0);
+\node[anchor=west,text=teal!85!black] at (1,90) {Fixed $B_0=70$};
+\node[anchor=east,text=teal!85!black] at (126,90) {116--122};
+\node[anchor=west,text=navy] at (1,44) {Equal $B=K$};
+\node[anchor=east,text=navy] at (126,44) {347--876};
+\draw[black!15,thin] (0,65)--(126,65) (0,18)--(126,18);
+\foreach \x/\y in \RobustFixedDots {
+  \fill[teal!63] ({.614634*\x},{\y-7}) circle (1.18pt);
+}
+\foreach \x/\y in \RobustEqualDots {
+  \fill[navy!60] ({.614634*\x},{\y-10}) circle (1.18pt);
+}
+\draw[teal!85!black,line width=1.1pt] (16.24,65)--(17.08,65);
+\draw[teal!85!black,line width=1pt] (16.8,55)--(16.8,75);
+\draw[navy,thin] (48.58,18)--(122.64,18) (48.58,14)--(48.58,22) (122.64,14)--(122.64,22);
+\draw[navy,line width=1.1pt] (65.8,8)--(65.8,28);
+\node[anchor=west,text=teal!85!black] at (24,65) {Median 120};
+\node[anchor=west,text=navy] at (70,29) {Median 470};
+\node at (63,-19) {Persistent quota $K$};
+\end{scope}
+\end{tikzpicture}
+\endgroup

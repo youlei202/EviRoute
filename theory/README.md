@@ -1,5 +1,9 @@
 # SQL review policies
 
+The [budget frontier](../supplement/frontier.py) computes the persistent
+quota for every incumbent cap in the [current paper](../README.md).
+This directory contains the earlier allocation and audit algorithms.
+
 [transfer.py](transfer.py) contains the two policy changes, a batch
 allocator, a scan of all quotas and a shared reference audit. The
 [paper guide](../paper/README.md) defines the actions and identifies

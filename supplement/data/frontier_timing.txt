@@ -1,0 +1,4 @@
+CPython 3.12.12 Linux x86_64
+Seconds per sweep 0.481789 0.480828 0.480428 0.481165 0.480120 0.481291 0.480846
+Median seconds 0.480846
+Process peak RSS in MiB 15.88671875

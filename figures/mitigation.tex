@@ -1,0 +1,119 @@
+\begingroup
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,inner sep=1pt]
+% Panel (a) uses the admission probabilities in supplement/data/admissions.csv.
+\begin{scope}[xshift=88pt]
+\node[anchor=west,font=\footnotesize\bfseries] at (-86,133) {(a)\; Queue admission at fixed budget ($B=K$)};
+% Light pass zone >= 95%
+\fill[teal!7] (112.1,2) rectangle (118,118);
+\foreach \val in {0,25,50,75,100}{
+  \draw[black!13,line width=.35pt] ({1.18*\val},2)--({1.18*\val},118);
+  \draw[black!60] ({1.18*\val},2)--++(0,-2.3);
+  \node[anchor=north] at ({1.18*\val},-1.5) {$\val$};
+}
+\draw[black!65] (0,118)--(0,2)--(118,2);
+% Group headers
+\node[anchor=west,font=\scriptsize\bfseries,text=navy] at (-86,113) {Qwen $2{\times}8$, 150 calls};
+\node[anchor=west,font=\scriptsize\bfseries,text=navy] at (-86,58) {Gemma $1{\times}4$, 200 calls};
+\draw[black!25,line width=.45pt] (-86,64.5)--(147,64.5);
+
+% Qwen bars: y / label / c0 / c1 / color
+\foreach \y/\lbl/\vzero/\vone/\col in {
+  103/{Cap only}/91.38/81.53/bronze!80,
+  91/{$\le$136 nonempty}/95.04/88.14/teal!78,
+  79/{$\le$123 nonempty}/98.36/95.24/teal!78,
+  67/{3 lists pooled}/100/100/teal!78}{
+  \node[anchor=east] at (-4,\y+3.2) {\lbl};
+  \fill[\col] (0,\y) rectangle ({1.18*\vzero},\y+6.4);
+  \fill[navy] ({1.18*\vone},\y+3.2) ++(0,2.2)--++(2.2,-2.2)--++(-2.2,-2.2)--++(-2.2,2.2)--cycle;
+  \node[anchor=east,font=\scriptsize] at (147,\y+3.2) {\vzero\%};
+}
+
+% Gemma bars: y / label / c0 / c1 / color
+\foreach \y/\lbl/\vzero/\vone/\col/\fw in {
+  48/{Cap only}/25.64/12.11/bronze!80/\scriptsize,
+  36/{3 lists pooled}/91.36/76.78/bronze!80/\scriptsize,
+  24/{Any 2 lists}/97.24/89.10/teal/\scriptsize\bfseries,
+  12/{Forest or L+D}/100/100/teal!78/\scriptsize,
+  0.5/{Each list alone}/100/100/teal!78/\scriptsize}{
+  \node[anchor=east] at (-4,\y+3.2) {\lbl};
+  \fill[\col] (0,\y) rectangle ({1.18*\vzero},\y+6.4);
+  \fill[navy] ({1.18*\vone},\y+3.2) ++(0,2.2)--++(2.2,-2.2)--++(-2.2,-2.2)--++(-2.2,2.2)--cycle;
+  \node[anchor=east,font=\fw] at (147,\y+3.2) {\vzero\%};
+}
+% 95% release threshold vertical line on top
+\draw[bronze!90!black,densely dashed,line width=.9pt] (112.1,2)--(112.1,118);
+\node[anchor=south,text=bronze!90!black,font=\scriptsize\bfseries] at (112.1,118.5) {95\%};
+% Compact legend at top-right of Panel (a)
+\fill[teal!78] (-86,121.5) rectangle +(6,4.8);
+\node[anchor=west,font=\scriptsize] at (-78,123.9) {Pass ($c=0$)};
+\fill[bronze!80] (-24,121.5) rectangle +(6,4.8);
+\node[anchor=west,font=\scriptsize] at (-16,123.9) {Fail ($c=0$)};
+\fill[navy] (38,123.9) ++(0,2.2)--++(2.2,-2.2)--++(-2.2,-2.2)--++(-2.2,2.2)--cycle;
+\node[anchor=west,font=\scriptsize] at (43,123.9) {Gain one ($c=1$)};
+\node at (59,-17) {Worst-case success probability (\%)};
+\end{scope}
+
+% Panel (b) uses the retention quotas in supplement/data/order.csv.
+\begin{scope}[xshift=300pt]
+\node[anchor=west,font=\footnotesize\bfseries] at (-18,133) {(b)\; Retention by rank (Gemma $1{\times}4$, $c=1$)};
+\foreach \val in {0,250,500,750,1000}{
+  \draw[black!13,line width=.35pt] (0,{0.0973913*\val+2})--(196,{0.0973913*\val+2});
+  \node[anchor=east] at (-2,{0.0973913*\val+2}) {$\val$};
+}
+\draw[black!65] (0,115)--(0,2)--(196,2);
+
+% Group 1: All queues (x center ~ 35)
+% Uniform 627 (fixed 123), Forest 1026 (fixed 125), Oracle 88 (fixed 88)
+\fill[teal!82] (11,2) rectangle (26,{0.0973913*627+2});
+\fill[bronze!82] (28,2) rectangle (43,{0.0973913*1026+2});
+\fill[black!30] (45,2) rectangle (60,{0.0973913*88+2});
+\node[anchor=south,font=\scriptsize] at (18.5,{0.0973913*627+3}) {627};
+\node[anchor=south,font=\scriptsize\bfseries,text=bronze] at (35.5,{0.0973913*1026+3}) {1,026};
+\node[anchor=south,font=\scriptsize] at (52.5,{0.0973913*88+6.2}) {88};
+\node[anchor=west,font=\scriptsize\bfseries,text=bronze] at (45.5,87) {$+399$ (worse)};
+\draw[bronze,thin,->,>=Stealth] (45,87)--(37.5,99);
+
+% Group 2: Pool P (x center ~ 102)
+% Uniform 242 (fixed 114), Forest 175 (fixed 125), Oracle 75 (fixed 75)
+\fill[teal!82] (78,2) rectangle (93,{0.0973913*242+2});
+\fill[navy!85] (95,2) rectangle (110,{0.0973913*175+2});
+\fill[black!30] (112,2) rectangle (127,{0.0973913*75+2});
+\node[anchor=south,font=\scriptsize] at (85.5,{0.0973913*242+3}) {242};
+\node[anchor=south,font=\scriptsize\bfseries,text=navy] at (102.5,{0.0973913*175+3}) {175};
+\node[anchor=south,font=\scriptsize] at (119.5,{0.0973913*75+6.2}) {75};
+\node[anchor=west,font=\scriptsize\bfseries,text=navy] at (96,46) {$-67$ (saved)};
+\draw[navy,thin,->,>=Stealth] (109,42)--(103,26);
+
+% Group 3: Forest Prefix (x center ~ 166)
+% Uniform 46, Forest 46, Oracle 46 (all fixed 46)
+\fill[teal!82] (142,2) rectangle (157,{0.0973913*46+2});
+\fill[navy!85] (159,2) rectangle (174,{0.0973913*46+2});
+\fill[black!30] (176,2) rectangle (191,{0.0973913*46+2});
+\node[anchor=south,font=\scriptsize] at (166.5,{0.0973913*46+6.2}) {46 / 46 / 46};
+
+% Overlay Fixed B=70 diamond markers on all bars
+\foreach \cx/\fv in {18.5/123, 35.5/125, 52.5/88, 85.5/114, 102.5/125, 119.5/75, 149.5/46, 166.5/46, 183.5/46}{
+  \filldraw[fill=white,draw=black!85,line width=.7pt] (\cx,{0.0973913*\fv+2}) ++(0,2.3)--++(2.3,-2.3)--++(-2.3,-2.3)--++(-2.3,2.3)--cycle;
+}
+
+% X group labels
+\node[anchor=north] at (35.5,-1.5) {All queues};
+\node[anchor=north] at (102.5,-1.5) {Pool $P$};
+\node[anchor=north] at (166.5,-1.5) {Prefix};
+
+% Legend across top of Panel (b)
+\fill[teal!82] (2,121.5) rectangle +(6,4.8);
+\node[anchor=west,font=\scriptsize] at (10,123.9) {Uniform};
+\fill[navy!85] (46,121.5) rectangle +(3,4.8);
+\fill[bronze!82] (49,121.5) rectangle +(3,4.8);
+\node[anchor=west,font=\scriptsize] at (54,123.9) {Forest};
+\fill[black!30] (86,121.5) rectangle +(6,4.8);
+\node[anchor=west,font=\scriptsize] at (94,123.9) {Oracle};
+\filldraw[fill=white,draw=black!85,line width=.7pt] (129,123.9) ++(0,2.2)--++(2.2,-2.2)--++(-2.2,-2.2)--++(-2.2,2.2)--cycle;
+\node[anchor=west,font=\scriptsize] at (134,123.9) {Fixed $B=70$};
+
+\node[rotate=90] at (-24,58) {Persistent quota $K$};
+\node at (98,-17) {Admissible incumbent queues};
+\end{scope}
+\end{tikzpicture}
+\endgroup

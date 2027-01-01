@@ -1,8 +1,13 @@
-# Can a Data Agent Compensate for Narrower Probes with More SQL Reviews?
+# Recorded histories and earlier SQL review experiments
+
+The [current paper](../README.md) reuses the recorded outcomes in this
+directory. The instructions below reproduce the earlier study, *Can a
+Data Agent Compensate for Narrower Probes with More SQL Reviews?*
+Table and figure numbers on this page refer to that study.
 
 Hongrun Ren, Yun Xiong, Haixu Xiong, Yangyong Zhu, and Lei You
 
-## Reproduce the paper
+## Reproduce the earlier study
 
 Use Python 3.12 with assertions enabled in the repository root. The standard
 library suffices. The analysis runs offline and leaves the checkout unchanged.

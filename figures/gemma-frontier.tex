@@ -1,0 +1,85 @@
+\begingroup
+\input{figures/gemma-frontier-points}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,inner sep=1pt]
+% Panel (a): Step frontier vs diagonal K=B
+\begin{scope}[xshift=30pt]
+\node[anchor=west,font=\footnotesize\bfseries] at (-16,105) {(a)\; Budget frontier $F(B)$ vs.\ $K=B$};
+\foreach \val in {0,140,280,420,560}{
+ \draw[black!13,line width=.35pt] (0,{0.1642857*\val})--(126,{0.1642857*\val});
+ \node[anchor=east] at (-2,{0.1642857*\val}) {$\val$};
+}
+\foreach \val in {0,70,280,470,560}{
+ \draw[black!60] ({0.225*\val},0)--++(0,-2.3);
+ \node[anchor=north] at ({0.225*\val},-2.8) {$\val$};
+}
+\draw[black!65] (0,93)--(0,0)--(126,0);
+\draw[black!50,densely dashed,line width=.7pt] (0,0)--(126,92);
+\draw[navy,line width=1.1pt,line join=round] \GemmaFrontierCurve;
+\draw[teal,densely dotted,line width=.8pt] (15.75,11.5)--(15.75,19.88);
+\fill[teal] (15.75,19.88) circle (2.0pt);
+\fill[bronze] (105.75,77.21) circle (2.2pt);
+\node[text=teal,anchor=west] at (6,44) {$F(70)=121$};
+\draw[teal,thin] (25,39)--(16.3,21.8);
+\node[text=bronze,anchor=east] at (91,84) {$F(470)=470$};
+\draw[bronze,thin] (92,83)--(103.8,78.0);
+\node[text=black!65,anchor=west] at (68,36) {$K=B$};
+\node[rotate=90] at (-24,46) {Required quota $F(B)$};
+\node at (63,-19) {Incumbent cap $B$};
+\end{scope}
+
+% Panel (b): Tail reliability curves + mean-vs-tail callout
+\begin{scope}[xshift=194pt]
+\node[anchor=west,font=\footnotesize\bfseries] at (-16,105) {(b)\; Score preservation ($c=0$)};
+\foreach \val in {0,25,50,75,95}{
+ \draw[black!13,line width=.35pt] (0,{0.92*\val})--(126,{0.92*\val});
+ \node[anchor=east] at (-2,{0.92*\val}) {$\val$};
+}
+\foreach \val in {70,121,271,470}{
+ \draw[black!60] ({0.28*(\val-70)},0)--++(0,-2.3);
+ \node[anchor=north] at ({0.28*(\val-70)},-2.8) {$\val$};
+}
+\draw[black!65] (0,93)--(0,0)--(126,0);
+\draw[black!55,densely dashed] (0,87.4)--(126,87.4);
+\draw[teal,line width=1.15pt] \GemmaFixedCurve;
+\draw[navy,line width=1.15pt,dash pattern=on 3.5pt off 1.6pt] \GemmaEqualCurve;
+\fill[teal] (14.28,89.66) circle (2.0pt);
+\fill[bronze] (14.28,0.11) circle (2.0pt);
+\fill[navy] (56.28,57.10) circle (2.0pt);
+\fill[navy] (112.00,87.42) circle (2.0pt);
+\node[text=teal,anchor=west] at (22,78) {$B=70$ (97.46\%)};
+\node[text=bronze,anchor=west] at (18,30) {0.12\%};
+\draw[bronze,thin] (18.5,27)--(14.8,2.2);
+\node[text=navy,anchor=west] at (66,39) {62.06\% ($\mu\ge0$)};
+\draw[navy,thin] (66,42)--(57.8,55.3);
+\node[text=navy,anchor=east] at (114,68) {$B=K$};
+\node[rotate=90] at (-21,46) {Worst-case success (\%)};
+\node at (63,-19) {Upgrade budget $K$};
+\end{scope}
+
+% Panel (c): Quota under budget sharing for this batch
+\begin{scope}[xshift=364pt]
+\node[anchor=west,font=\footnotesize\bfseries] at (-16,105) {(c)\; Quota under budget sharing};
+\foreach \val in {100,200,300,400,500}{
+ \draw[black!13,line width=.35pt] (0,{0.23*(\val-100)})--(126,{0.23*(\val-100)});
+ \node[anchor=east] at (-2,{0.23*(\val-100)}) {$\val$};
+}
+\foreach \val/\lbl in {0/0,0.25/0.25,0.5/0.5,0.75/0.75,1/1}{
+ \draw[black!60] ({126*\val},0)--++(0,-2.3);
+ \node[anchor=north] at ({126*\val},-2.8) {$\lbl$};
+}
+\draw[black!65] (0,93)--(0,0)--(126,0);
+\draw[bronze,line width=1.25pt,line join=round] \GemmaAlphaCurve;
+\foreach \ax/\ky in {0/4.83,31.5/8.05,63/13.57,94.5/26.45,126/85.10}{
+ \fill[bronze] (\ax,\ky) circle (2.0pt);
+}
+\node[text=bronze,anchor=east,align=right] at (104,82) {Equal budgets\\$K_1=470$};
+\draw[bronze,thin] (105,83)--(123.6,85.0);
+\node[text=navy,anchor=west] at (1,14) {$121$};
+\node[text=navy] at (31.5,17) {$135$};
+\node[text=navy] at (63,23) {$159$};
+\node[text=navy,anchor=east] at (90,32) {$215$};
+\node[rotate=90] at (-24,46) {Required quota $K_\alpha$};
+\node at (63,-19) {Share of added capacity $\alpha$};
+\end{scope}
+\end{tikzpicture}
+\endgroup

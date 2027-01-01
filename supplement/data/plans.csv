@@ -1,0 +1,9 @@
+panel,model,anchor,cap,used,inside,wins,ties,losses
+bird,32B,wide,181,181,1,3,152,2
+bird,32B,empty,97,97,1,1,84,1
+bird,Gemma31B,wide,627,476,11,9,383,14
+bird,Gemma31B,empty,70,70,7,0,23,0
+spider,32B,wide,121,121,18,0,16,0
+spider,32B,empty,125,125,18,0,20,0
+spider,Gemma31B,wide,69,69,3,0,25,0
+spider,Gemma31B,empty,73,73,3,0,29,0

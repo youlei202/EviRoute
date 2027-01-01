@@ -1,0 +1,17 @@
+SQLite tables and columns
+@SCHEMA@
+
+Earlier attempts
+Two distinct queries executed successfully and returned identical typed row multisets and equal output width. This does not certify correctness. KEEP retains the first query.
+current executable query, @ROWS@ rows and @COLS@ columns returned
+@SQL1@
+current executable query, @ROWS@ rows and @COLS@ columns returned
+@SQL2@
+
+Additional database observations
+@REPORT@
+
+Request and business context
+@REQUEST@
+
+Final answer: KEEP or one read-only SQLite query.

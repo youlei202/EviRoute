@@ -1,6 +1,9 @@
 # Study source map
 
-The [offline run](README.md) is the entry point for this checkout.
+The [main results](../README.md) link the current tables and figures to
+their scripts. This page documents how the recorded histories were
+generated, including the earlier studies that supplied those inputs.
+
 The study directories retain their original names because imports,
 protocols and checksum lists use those paths. The table below follows
 one request in execution order.

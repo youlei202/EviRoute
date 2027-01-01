@@ -1,0 +1,22 @@
+SQLite tables and columns
+visits("user_id", "login", "age_code", "site_id", "user_type")
+
+Earlier attempts
+Two distinct queries executed successfully and returned identical typed row multisets and equal output width. This does not certify correctness. KEEP retains the first query.
+current executable query, 0 rows and 1 columns returned
+SELECT login FROM visits
+WHERE age_code = 'Senior Citizen'
+ORDER BY site_id, user_id;
+current executable query, 0 rows and 1 columns returned
+SELECT DISTINCT login FROM visits
+WHERE lower(age_code) = 'senior citizen'
+ORDER BY site_id;
+
+Additional database observations
+Column examples in up to 192 rows per table (long text abbreviated). Strings are quoted.
+visits {login='Ada','Bea','Cal'; age_code='60+','55+'; site_id=4,7; user_id=1,2,3}
+
+Request and business context
+Which login names have user type Senior Citizen?
+
+Final answer: KEEP or one read-only SQLite query.

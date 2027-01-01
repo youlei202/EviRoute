@@ -1,0 +1,117 @@
+\begingroup
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,inner sep=1.2pt]
+% ==================== Panel (a): 1. Local probe mechanism ====================
+\node[anchor=west,font=\footnotesize\bfseries] at (0,129) {(a)\; 1. Probing fixes an empty SQL result};
+
+\node[font=\scriptsize\itshape] at (93,115) {``List cancelled orders''};
+\node[font=\scriptsize] at (93,104.5) {Both drafts filter \texttt{status='cancelled'}};
+\node[font=\scriptsize] at (93,94) {\textcolor{black!55}{No review ($I$)\;$\rightarrow$}\; \textbf{0 rows}};
+
+\node[font=\scriptsize,text=black!75] at (93,80) {1 review call probes \texttt{status}:};
+
+% Fork arrows to M (x=44) and Q_lambda (x=142)
+\draw[navy!75,line width=.7pt] (93,75)--(93,71);
+\draw[navy!75,line width=.7pt,->,>=Stealth] (93,71)--(44,71)--(44,63.5);
+\draw[teal,line width=.75pt,->,>=Stealth] (93,71)--(142,71)--(142,63.5);
+
+% Left branch: M Masked [redacted bars] -> KEEP
+\node[font=\scriptsize\bfseries,text=navy] at (44,58) {$M$\; Masked};
+\foreach \bx in {20,37,54} {
+  \fill[navy!12,rounded corners=1pt] (\bx,41) rectangle (\bx+13,51);
+  \fill[navy!85] (\bx+3,45) rectangle (\bx+10,47);
+}
+\draw[navy!70,line width=.65pt,->,>=Stealth] (44,39.5)--(44,31.5);
+\node[font=\scriptsize\bfseries,text=navy] at (44,26.5) {KEEP};
+\node[font=\fontsize{6.2}{6.6}\selectfont,text=black!55] at (44,18.5) {Still empty};
+
+% Right branch: Q_lambda Visible [C][P][S] -> Rewrites to 'C'
+\node[font=\scriptsize\bfseries,text=teal] at (142,58) {$Q_\lambda$\; Visible};
+\foreach \bx/\val in {118/C,135/P,152/S} {
+  \fill[teal!14,rounded corners=1pt] (\bx,41) rectangle (\bx+13,51);
+  \node[font=\scriptsize\bfseries\ttfamily,text=teal!90!black] at (\bx+6.5,46) {\val};
+}
+\draw[teal,line width=.7pt,->,>=Stealth] (142,39.5)--(142,31.5);
+\node[font=\scriptsize\bfseries,text=teal] at (142,26.5) {Rewrites to \texttt{'C'}};
+\node[font=\fontsize{6.2}{6.6}\selectfont,text=teal!85!black] at (142,18.5) {Orders found};
+
+% Subtle vertical divider
+\draw[black!18,line width=.5pt] (196,17)--(196,131);
+
+% ==================== Panel (b): 2. Step-by-step budget displacement ====================
+\node[anchor=west,font=\footnotesize\bfseries] at (204,129) {(b)\; 2. Covering empty results pulls calls from nonempty reviews};
+
+% Column headers: Empty E (x=242..338, w=96) | Nonempty O (x=348..494, w=146)
+\filldraw[fill=teal!12,draw=teal!70,line width=.45pt] (242,110) rectangle (338,121);
+\node[font=\scriptsize\bfseries,text=teal!90!black] at (290,115.5) {Empty $E$ (70 requests)};
+\filldraw[fill=navy!9,draw=navy!55,line width=.45pt] (348,110) rectangle (494,121);
+\node[font=\scriptsize\bfseries,text=navy] at (421,115.5) {Nonempty $O$ (110 queued by $\pi$)};
+
+% Row 1: Incumbent (B = 121 calls) at y=86..104
+\node[anchor=east,align=right,font=\scriptsize] at (238,95) {\textbf{Before}\\{\fontsize{6}{6.4}\selectfont $\pi$, $B{=}121$}};
+
+% E in Row 1: 11 reviewed (242..264) + 59 ignored (264..338)
+\filldraw[fill=navy,draw=navy,line width=.5pt] (242,86) rectangle (264,104);
+\node[align=center,font=\fontsize{6.2}{6.6}\selectfont,text=white] at (253,95) {\textbf{11}\\$M$};
+\filldraw[fill=black!4,draw=black!35,densely dashed,line width=.55pt] (264,86) rectangle (338,104);
+\node[align=center,font=\fontsize{6.2}{6.8}\selectfont,text=black!65] at (301,95) {\textbf{59 unreviewed}\\($I$, 0 calls)};
+
+% O in Row 1: 110 masked (348..494)
+\filldraw[fill=navy,draw=navy,line width=.5pt] (348,86) rectangle (494,104);
+\node[align=center,font=\scriptsize,text=white] at (421,95) {\textbf{110 masked ($M$)}\\[-1pt]{\fontsize{6}{6.4}\selectfont 22 repairs + 88 neutral}};
+
+% ==================== Middle Action Zone (y=46..86): Clear 2-step causality ====================
+% Step (i): Curved bronze arrow shifting 59 calls from O to cover the 59 unreviewed in E
+\draw[bronze,line width=1.1pt,->,>=Stealth]
+  (386,85.5) .. controls (386,69) and (301,79) .. (301,47);
+\node[fill=white,inner sep=1.2pt,font=\fontsize{6.2}{6.6}\selectfont\bfseries,text=bronze] at (343,72.5) {59 calls shifted};
+
+% Teal straight arrow for the 11 empty already reviewed
+\draw[teal,line width=.8pt,->,>=Stealth] (253,85.5)--(253,47);
+
+% Step (ii): Blind random draw on the 110 nonempty reviews -> 59 dropped vs 51 kept
+\draw[bronze,densely dashed,line width=.85pt,->,>=Stealth] (386,85.5)--(386,47);
+\node[fill=white,inner sep=.6pt,font=\scriptsize\bfseries,text=bronze] at (386,61) {$\times$};
+
+\draw[navy,line width=.85pt,->,>=Stealth] (459,85.5)--(459,47);
+\node[fill=white,inner sep=1.2pt,align=center,font=\fontsize{6}{6.4}\selectfont,text=navy] at (459,67) {\textbf{Blind draw}\\keep 51 of 110};
+
+% Row 2: Upgrade (K = 121 calls) at y=25..46
+\node[anchor=east,align=right,font=\scriptsize] at (238,35.5) {\textbf{After}\\{\fontsize{6}{6.4}\selectfont $K{=}121$}};
+
+% E in Row 2: All 70 empty -> Q_lambda (242..338)
+\filldraw[fill=teal,draw=teal,line width=.5pt] (242,25) rectangle (338,46);
+\node[align=center,font=\scriptsize,text=white] at (290,35.5) {\textbf{All 70 empty $\cdot$ $Q_\lambda$}\\[-1pt]{\fontsize{6}{6.4}\selectfont +5 extra repairs (16 vs.\ 11)}};
+
+% O in Row 2: 59 dropped -> I (348..424) + 51 kept -> M (424..494)
+\filldraw[fill=bronze!16,draw=bronze,densely dashed,line width=.75pt] (348,25) rectangle (424,46);
+\node[align=center,font=\scriptsize,text=bronze!95!black] at (386,35.5) {\textbf{59 dropped $\to I$}\\[-1pt]{\fontsize{6}{6.4}\selectfont lose $\ge 6$ repairs $\Rightarrow$ loss}};
+
+\filldraw[fill=navy,draw=navy,line width=.5pt] (424,25) rectangle (494,46);
+\node[align=center,font=\scriptsize,text=white] at (459,35.5) {\textbf{51 kept $\cdot$ $M$}\\[-1pt]{\fontsize{6}{6.4}\selectfont survives (cancels)}};
+
+% ==================== Bottom 3-beat causal narrative strip (y=-5..14) ====================
+\draw[black!18,line width=.5pt] (0,13)--(494,13);
+
+% Beat 1
+\node[align=center,font=\scriptsize] at (74,2.5) {%
+  \textbf{\textcolor{teal}{+5 extra empty repairs}}\\[-1pt]%
+  {\fontsize{6.2}{6.6}\selectfont\textcolor{black!58}{16 visible vs.\ 11 masked}}%
+};
+
+\draw[navy!75,line width=.75pt,->,>=Stealth] (150,2.5)--(168,2.5);
+
+% Beat 2
+\node[align=center,font=\scriptsize] at (246,2.5) {%
+  \textbf{\textcolor{navy}{Must keep $\ge 17$ of 22 repairs}}\\[-1pt]%
+  {\fontsize{6.2}{6.6}\selectfont\textcolor{black!58}{Only dropped reviews hurt score (\S\ref{sec:reduction})}}%
+};
+
+\draw[bronze,line width=.75pt,->,>=Stealth] (324,2.5)--(342,2.5);
+
+% Beat 3
+\node[align=center,font=\scriptsize] at (419,2.5) {%
+  \textbf{\textcolor{bronze}{Only 0.12\% chance of no loss}}\\[-1pt]%
+  {\fontsize{6.2}{6.6}\selectfont\textcolor{black!58}{88 neutrals amplify the quota (\S\ref{sec:frontier}--\ref{sec:algorithm})}}%
+};
+\end{tikzpicture}
+\endgroup

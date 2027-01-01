@@ -1,0 +1,17 @@
+panel,model,width,H,first,persistent,peak,wide_peak_at_B0
+bird,32B,6x24,760,96,96,762,761
+bird,32B,4x12,760,inf,inf,759,761
+bird,32B,2x8,760,inf,inf,747,761
+bird,32B,1x4,760,inf,inf,741,761
+bird,Gemma31B,6x24,931,63,474,936,936
+bird,Gemma31B,4x12,931,66,inf,934,936
+bird,Gemma31B,2x8,931,inf,inf,923,936
+bird,Gemma31B,1x4,931,inf,inf,920,936
+spider,32B,6x24,1083,121,121,1086,1083
+spider,32B,4x12,1083,123,123,1085,1083
+spider,32B,2x8,1083,inf,inf,1073,1083
+spider,32B,1x4,1083,inf,inf,1063,1083
+spider,Gemma31B,6x24,757,69,69,760,757
+spider,Gemma31B,4x12,757,66,66,762,757
+spider,Gemma31B,2x8,757,73,73,757,757
+spider,Gemma31B,1x4,757,inf,inf,744,757
